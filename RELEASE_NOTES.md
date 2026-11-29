@@ -1,4 +1,4 @@
-#### 3.0.0
+#### 0.0.1
 * First public release as **Elminal** (`Terminal.Gui.Elminal` on NuGet), a community fork of
   `Terminal.Gui.Elmish` by Daniel Hardt, published on NuGet under a new package ID.
 * Targets .NET 10 and Terminal.Gui 2.4.17.

@@ -26,7 +26,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageTags>fsharp f# gui console ui tui elmish feliz terminal terminal.gui elminal</PackageTags>
     <PackageReleaseNotes>Fork of Terminal.Gui.Elminal targeting .NET 10 and Terminal.Gui v2. See the repository release notes.</PackageReleaseNotes>
-    <Version>3.0.0</Version>
+    <Version>0.0.1</Version>
     <TargetFramework>net10.0</TargetFramework>
     <DefineConstants>DEBUG;TRACE;</DefineConstants>
   </PropertyGroup>

@@ -45,7 +45,7 @@ View.Button(fun p ->
 
 ## Status
 
-Elminal is an independent community fork released as **3.0.0**. The API tracks the
+Elminal is an independent community fork released as **0.0.1**. The API tracks the
 reconciled-renderer work in the repository and may evolve between versions. Pin exact
 versions for production use and watch
 the [releases](https://github.com/amine-mejaouel/Terminal.Gui.Elminal/releases) page for changes.

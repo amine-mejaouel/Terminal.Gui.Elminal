@@ -11,7 +11,7 @@ name: Release
 # Two ways to trigger it — no local tagging required:
 #
 #   1. GitHub UI: Actions -> Release -> "Run workflow", pick the branch, enter the
-#      version (e.g. 3.0.0). The workflow creates the `v<version>` tag, the GitHub
+#      version (e.g. 0.0.1). The workflow creates the `v<version>` tag, the GitHub
 #      release, and publishes the package.
 #      For the button to appear the workflow must exist on the repository's default
 #      branch; the run itself can use any branch you select in the dropdown.
@@ -38,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Package version, e.g. 3.0.0 (use a -suffix for a NuGet prerelease)"
+        description: "Package version, e.g. 0.0.1 (use a -suffix for a NuGet prerelease)"
         required: true
         type: string
       prerelease:

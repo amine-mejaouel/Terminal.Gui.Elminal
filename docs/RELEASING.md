@@ -27,7 +27,7 @@ There are two independent knobs:
 | NuGet package | the version **suffix** (`-preview`, `-alpha`, …) | NuGet treats it as a prerelease; installing requires `dotnet add package Terminal.Gui.Elminal --prerelease` |
 | GitHub release | the workflow's `prerelease` input, or inferred from the suffix | shows the **Pre-release** badge and is not offered as "Latest" |
 
-For a *stable* release use a hyphen-free version (e.g. `3.0.0`): NuGet publishes it as stable
+For a *stable* release use a hyphen-free version (e.g. `0.0.1`): NuGet publishes it as stable
 and the workflow omits the GitHub pre-release flag.
 
 ## Option 1 — trigger from GitHub (no local tagging)
@@ -37,12 +37,12 @@ and the workflow omits the GitHub pre-release flag.
    default branch. The run itself can use any branch you pick in the dropdown.
 2. Make sure the branch you want to release is pushed and CI is green (`build-and-test`).
 3. Open **Actions → Release → Run workflow**, choose the branch, and enter the version
-   (e.g. `3.0.0`). Run it.
+   (e.g. `0.0.1`). Run it.
 4. The workflow creates the `v<version>` tag at the selected commit, publishes to nuget.org
    and GitHub Packages, and opens the GitHub release with the `.nupkg` attached.
 
 No local `git tag` needed. (You can also start it from a terminal with
-`gh workflow run release.yml -f version=3.0.0`, but the tag is still created by GitHub, not
+`gh workflow run release.yml -f version=0.0.1`, but the tag is still created by GitHub, not
 locally.)
 
 ## Option 2 — push a tag
@@ -51,8 +51,8 @@ If a tag is created by other means (external tooling, API), pushing a `v*` tag t
 same workflow:
 
 ```bash
-git tag v3.0.0
-git push origin v3.0.0
+git tag v0.0.1
+git push origin v0.0.1
 ```
 
 ## Manual fallback (offline)
@@ -68,8 +68,8 @@ dotnet nuget push "artifacts/*.nupkg" \
   --source "https://api.nuget.org/v3/index.json" \
   --api-key "$NUGET_API_KEY"
 
-gh release create v3.0.0 artifacts/*.nupkg \
-  --title "3.0.0" --notes-file RELEASE_NOTES.md
+gh release create v0.0.1 artifacts/*.nupkg \
+  --title "0.0.1" --notes-file RELEASE_NOTES.md
 ```
 
 ## Documentation site
@@ -96,7 +96,7 @@ dotnet nuget add source "https://nuget.pkg.github.com/amine-mejaouel/index.json"
   --name amine-mejaouel --username amine-mejaouel --password "$GH_PAT" \
   --store-password-in-clear-text
 
-dotnet add package Terminal.Gui.Elminal --version 3.0.0
+dotnet add package Terminal.Gui.Elminal --version 0.0.1
 ```
 
 ## Repository settings
