@@ -440,7 +440,8 @@ let generatePropsFs (printfn: string -> unit) =
 
 
 if true then
-    let file = Path.Combine(__SOURCE_DIRECTORY__, @"..\..\Terminal.Gui.Elminal\Props.fs")
+    let file =
+        Path.Combine(__SOURCE_DIRECTORY__, @"..\..\Terminal.Gui.Elminal\Props.fs")
     // empty file
     File.WriteAllText(file, "")
     let st = new StreamWriter(file)
@@ -933,7 +934,8 @@ module Dialogs =
 
 
 if true then
-    let file = Path.Combine(__SOURCE_DIRECTORY__, @"..\..\Terminal.Gui.Elminal\Views.fs")
+    let file =
+        Path.Combine(__SOURCE_DIRECTORY__, @"..\..\Terminal.Gui.Elminal\Views.fs")
     // empty file
     File.WriteAllText(file, "")
     let st = new StreamWriter(file)
