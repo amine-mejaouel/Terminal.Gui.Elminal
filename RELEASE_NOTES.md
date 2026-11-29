@@ -1,3 +1,14 @@
+#### 0.0.2
+* Support **Terminal.Gui 2.6.0**. `View.AssignHotKeys` changed from `bool` to
+  `Nullable<bool>` in Terminal.Gui 2.6.0; the generated property DSL now exposes it as
+  `Nullable<bool>` (consistent with other nullable props such as `BorderStyle`), so this
+  is a source-breaking change for consumers that set `AssignHotKeys` directly.
+* Pin the packaged Terminal.Gui dependency exactly (`[2.6.0]`) instead of an open
+  minimum, so an incompatible Terminal.Gui can no longer be resolved by consumers.
+* Regenerated the `.gen.fs` sources against Terminal.Gui 2.6.0 (adds e.g. the
+  `View.TextChanging` event and `NumericUpDown.CanEdit`).
+* Added render regression tests covering the nullable `AssignHotKeys` prop.
+
 #### 0.0.1
 * First public release as **Elminal** (`Terminal.Gui.Elminal` on NuGet), a community fork of
   `Terminal.Gui.Elmish` by Daniel Hardt, published on NuGet under a new package ID.

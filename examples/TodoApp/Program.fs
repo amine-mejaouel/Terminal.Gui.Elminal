@@ -290,6 +290,5 @@ let view model dispatch =
 
 [<EntryPoint>]
 let main _ =
-  ConfigurationManager.Enable(ConfigLocations.All)
   ElmishTerminal.mkSimple init update view |> ElmishTerminal.runTerminal
   0

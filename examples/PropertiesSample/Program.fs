@@ -64,28 +64,27 @@ let view (state: Model) (dispatch: TerminalMsg<Msg> -> unit) : IView =
                               )
                             ))
                           View.MenuItem(fun p -> p.TargetView(View.Line []))
-                          if ConfigurationManager.IsEnabled then
-                            View.MenuItem(fun p ->
-                              // p.HelpText "Cycle Through Themes"
-                              // p.Key Key.T.WithCtrl
+                          View.MenuItem(fun p ->
+                            // p.HelpText "Cycle Through Themes"
+                            // p.Key Key.T.WithCtrl
 
-                              p.TargetView(
-                                View.OptionSelector(fun p -> ()
-                                // p.HighlightStates MouseState.None
-                                // p.Options (ThemeManager.GetThemeNames())
+                            p.TargetView(
+                              View.OptionSelector(fun p -> ()
+                              // p.HighlightStates MouseState.None
+                              // p.Options (ThemeManager.GetThemeNames())
 
-                                // p.SelectedItemChanged (fun args ->
-                                // if args.SelectedItem.HasValue then
-                                // ThemeManager.Theme <- ThemeManager.GetThemeNames().[args.SelectedItem.Value]
-                                // )
+                              // p.SelectedItemChanged (fun args ->
+                              // if args.SelectedItem.HasValue then
+                              // ThemeManager.Theme <- ThemeManager.GetThemeNames().[args.SelectedItem.Value]
+                              // )
 
-                                // p.SelectedItem (
-                                // ThemeManager
-                                // .GetThemeNames()
-                                // .IndexOf(ThemeManager.GetCurrentThemeName())
-                                // )
-                                )
-                              )) ])
+                              // p.SelectedItem (
+                              // ThemeManager
+                              // .GetThemeNames()
+                              // .IndexOf(ThemeManager.GetCurrentThemeName())
+                              // )
+                              )
+                            )) ])
                   ))
               )) ])
       :> IView ]
@@ -93,8 +92,6 @@ let view (state: Model) (dispatch: TerminalMsg<Msg> -> unit) : IView =
 
 [<EntryPoint>]
 let main argv =
-  ConfigurationManager.Enable(ConfigLocations.All)
-
   let x = ElmishTerminal.mkProgram init update view
   x |> ElmishTerminal.runTerminal
 

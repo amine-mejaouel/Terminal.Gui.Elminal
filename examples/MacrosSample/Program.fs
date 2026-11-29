@@ -55,27 +55,26 @@ let view (state: Model) (dispatch: TerminalMsg<Msg> -> unit) =
 
         m.MenuItems
           [ View.MenuItem(fun p -> p.TargetView(View.Line []))
-            if ConfigurationManager.IsEnabled then
-              View.MenuItem(fun p ->
-                p.Text "Cycle Through Themes"
-                // p.Key Key.T.WithCtrl
+            View.MenuItem(fun p ->
+              p.Text "Cycle Through Themes"
+              // p.Key Key.T.WithCtrl
 
-                p.SubMenu(
-                  View.Menu(fun p ->
-                    p.Children
-                      [ View.MenuItem(fun p ->
-                          p.CommandView(
-                            View.OptionSelector(fun (p: OptionSelectorProps) ->
-                              p.MouseHighlightStates MouseState.None
-                              p.Labels state.AvailableThemes
+              p.SubMenu(
+                View.Menu(fun p ->
+                  p.Children
+                    [ View.MenuItem(fun p ->
+                        p.CommandView(
+                          View.OptionSelector(fun (p: OptionSelectorProps) ->
+                            p.MouseHighlightStates MouseState.None
+                            p.Labels state.AvailableThemes
 
-                              p.ValueChanged(fun args ->
-                                if args.NewValue.HasValue then
-                                  dispatch (ThemeIndexChanged args.NewValue.Value |> TerminalMsg.ofMsg))
+                            p.ValueChanged(fun args ->
+                              if args.NewValue.HasValue then
+                                dispatch (ThemeIndexChanged args.NewValue.Value |> TerminalMsg.ofMsg))
 
-                              p.Value(Some state.SelectedThemeIndex |> Option.toNullable))
-                          )) ])
-                )) ]))
+                            p.Value(Some state.SelectedThemeIndex |> Option.toNullable))
+                        )) ])
+              )) ]))
 
   let categoriesListView =
     View.ListView(fun (p: ListViewProps) (m: ListViewMacros) ->
@@ -122,8 +121,6 @@ let view (state: Model) (dispatch: TerminalMsg<Msg> -> unit) =
 
 [<EntryPoint>]
 let main argv =
-  ConfigurationManager.Enable(ConfigLocations.All)
-
   ElmishTerminal.mkProgram init update view |> ElmishTerminal.runTerminal
 
   0

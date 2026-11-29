@@ -30,7 +30,7 @@ type ViewProps() =
     this.props |> Props.add (PKey.View.Arrangement, value)
 
 
-  member this.AssignHotKeys(value: bool) =
+  member this.AssignHotKeys(value: Nullable<bool>) =
     this.props |> Props.add (PKey.View.AssignHotKeys, value)
 
 
@@ -343,6 +343,9 @@ type ViewProps() =
   member this.TextChanged(handler: System.EventArgs -> unit) =
     this.props |> Props.add (PKey.View.TextChanged, handler)
 
+  member this.TextChanging(handler: System.ComponentModel.CancelEventArgs -> unit) =
+    this.props |> Props.add (PKey.View.TextChanging, handler)
+
   member this.TitleChanged(handler: EventArgs<string> -> unit) =
     this.props |> Props.add (PKey.View.TitleChanged, handler)
 
@@ -456,10 +459,6 @@ type ButtonProps() =
     this.props |> Props.add (PKey.Button.NoPadding, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.Button.Text, value)
-
-
   // Events
   member this.InitializingShadowStyle
     (handler: ValueChangingEventArgs<Nullable<Terminal.Gui.ViewBase.ShadowStyles>> -> unit)
@@ -514,10 +513,6 @@ type CheckBoxProps() =
     this.props |> Props.add (PKey.CheckBox.RadioStyle, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.CheckBox.Text, value)
-
-
   member this.Value(value: Terminal.Gui.Views.CheckState) =
     this.props |> Props.add (PKey.CheckBox.Value, value)
 
@@ -543,10 +538,6 @@ type CodeProps() =
     this.props |> Props.add (PKey.Code.SyntaxHighlighter, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.Code.Text, value)
-
-
 type ColorPickerProps() =
   inherit ViewProps()
   // Properties
@@ -556,10 +547,6 @@ type ColorPickerProps() =
 
   member this.Style(value: Terminal.Gui.Views.ColorPickerStyle) =
     this.props |> Props.add (PKey.ColorPicker.Style, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.ColorPicker.Text, value)
 
 
   member this.Value(value: Nullable<Terminal.Gui.Drawing.Color>) =
@@ -614,10 +601,6 @@ type DatePickerProps() =
   // Properties
   member this.Culture(value: System.Globalization.CultureInfo) =
     this.props |> Props.add (PKey.DatePicker.Culture, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.DatePicker.Text, value)
 
 
   member this.Value(value: System.DateTime) =
@@ -744,10 +727,6 @@ type LabelProps() =
     this.props |> Props.add (PKey.Label.HotKeySpecifier, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.Label.Text, value)
-
-
 type LegendAnnotationProps() =
   inherit ViewProps()
 
@@ -823,11 +802,6 @@ type LinearRangeViewBaseProps<'TOption, 'TValue>() =
   member this.Style(value: Terminal.Gui.Views.LinearRangeStyle) =
     this.props
     |> Props.add (PKey.LinearRangeViewBase<'TOption, 'TValue>.Style, value)
-
-
-  member this.Text(value: string) =
-    this.props
-    |> Props.add (PKey.LinearRangeViewBase<'TOption, 'TValue>.Text, value)
 
 
   member this.UseMinimumSize(value: bool) =
@@ -1074,10 +1048,6 @@ type MarkdownProps() =
     this.props |> Props.add (PKey.Markdown.SyntaxHighlighter, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.Markdown.Text, value)
-
-
   member this.UseThemeBackground(value: bool) =
     this.props |> Props.add (PKey.Markdown.UseThemeBackground, value)
 
@@ -1108,10 +1078,6 @@ type MarkdownCodeBlockProps() =
     this.props |> Props.add (PKey.MarkdownCodeBlock.SyntaxHighlighter, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.MarkdownCodeBlock.Text, value)
-
-
   member this.ThemeBackground(value: Nullable<Terminal.Gui.Drawing.Color>) =
     this.props |> Props.add (PKey.MarkdownCodeBlock.ThemeBackground, value)
 
@@ -1125,10 +1091,6 @@ type MarkdownTableProps() =
 
   member this.TableData(value: Terminal.Gui.Views.TableData) =
     this.props |> Props.add (PKey.MarkdownTable.TableData, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.MarkdownTable.Text, value)
 
 
   member this.UseThemeBackground(value: bool) =
@@ -1181,6 +1143,10 @@ type MenuBarProps() =
 type NumericUpDownProps<'T>() =
   inherit ViewProps()
   // Properties
+  member this.CanEdit(value: bool) =
+    this.props |> Props.add (PKey.NumericUpDown<'T>.CanEdit, value)
+
+
   member this.Format(value: string) =
     this.props |> Props.add (PKey.NumericUpDown<'T>.Format, value)
 
@@ -1294,10 +1260,6 @@ type ProgressBarProps() =
 
   member this.SyncWithTerminal(value: bool) =
     this.props |> Props.add (PKey.ProgressBar.SyncWithTerminal, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.ProgressBar.Text, value)
 
 
 type RunnableProps() =
@@ -1676,10 +1638,6 @@ type ShortcutProps() =
   member this.TargetView(value: IView) =
     this.props |> Props.add (PKey.Shortcut.TargetView_viewSpec, value)
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.Shortcut.Text, value)
-
-
   // Events
   member this.OrientationChanged(handler: EventArgs<Terminal.Gui.ViewBase.Orientation> -> unit) =
     this.props |> Props.add (PKey.Shortcut.OrientationChanged, handler)
@@ -1881,10 +1839,6 @@ type TextFieldProps() =
     this.props |> Props.add (PKey.TextField.SelectedStart, value)
 
 
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.TextField.Text, value)
-
-
   member this.UseSameRuneTypeForWords(value: bool) =
     this.props |> Props.add (PKey.TextField.UseSameRuneTypeForWords, value)
 
@@ -1934,10 +1888,6 @@ type TextValidateFieldProps() =
   // Properties
   member this.Provider(value: Terminal.Gui.Views.ITextValidateProvider) =
     this.props |> Props.add (PKey.TextValidateField.Provider, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.TextValidateField.Text, value)
 
 
   member this.Value(value: string) =
@@ -2103,10 +2053,6 @@ type TitleViewProps() =
 
   member this.TabSide(value: Terminal.Gui.ViewBase.Side) =
     this.props |> Props.add (PKey.TitleView.TabSide, value)
-
-
-  member this.Text(value: string) =
-    this.props |> Props.add (PKey.TitleView.Text, value)
 
 
   // Events

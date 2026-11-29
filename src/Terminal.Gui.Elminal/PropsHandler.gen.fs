@@ -316,6 +316,9 @@ type internal ViewPropHandler =
     if props |> Props.exists PKey.View.TextChanged then
       terminalElement.TrySetEventHandler(PKey.View.TextChanged, view.TextChanged)
 
+    if props |> Props.exists PKey.View.TextChanging then
+      terminalElement.TrySetEventHandler(PKey.View.TextChanging, view.TextChanging)
+
     if props |> Props.exists PKey.View.TitleChanged then
       terminalElement.TrySetEventHandler(PKey.View.TitleChanged, view.TitleChanged)
 
@@ -407,10 +410,10 @@ type internal AdornmentViewPropHandler =
     let view = terminalElement.View :?> AdornmentView
 
     match propertyId.Value with
-    | 101 -> view.Adornment <- Unchecked.defaultof<_>
-    | 102 -> view.Diagnostics <- Unchecked.defaultof<_>
-    | 103 -> view.SuperViewRendersLineCanvas <- Unchecked.defaultof<_>
-    | 104 -> view.Viewport <- Unchecked.defaultof<_>
+    | 102 -> view.Adornment <- Unchecked.defaultof<_>
+    | 103 -> view.Diagnostics <- Unchecked.defaultof<_>
+    | 104 -> view.SuperViewRendersLineCanvas <- Unchecked.defaultof<_>
+    | 105 -> view.Viewport <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal AttributePickerPropHandler =
@@ -442,8 +445,8 @@ type internal AttributePickerPropHandler =
     let view = terminalElement.View :?> AttributePicker
 
     match propertyId.Value with
-    | 105 -> view.SampleText <- ""
-    | 106 -> view.Value <- Unchecked.defaultof<_>
+    | 106 -> view.SampleText <- ""
+    | 107 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal BarPropHandler =
@@ -472,8 +475,8 @@ type internal BarPropHandler =
     let view = terminalElement.View :?> Bar
 
     match propertyId.Value with
-    | 110 -> view.AlignmentModes <- Unchecked.defaultof<_>
-    | 111 -> view.Orientation <- Unchecked.defaultof<_>
+    | 111 -> view.AlignmentModes <- Unchecked.defaultof<_>
+    | 112 -> view.Orientation <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal BorderViewPropHandler =
@@ -499,9 +502,9 @@ type internal BorderViewPropHandler =
     let view = terminalElement.View :?> BorderView
 
     match propertyId.Value with
-    | 114 -> view.TabLength <- Unchecked.defaultof<_>
-    | 115 -> view.TabOffset <- Unchecked.defaultof<_>
-    | 116 -> view.TabSide <- Unchecked.defaultof<_>
+    | 115 -> view.TabLength <- Unchecked.defaultof<_>
+    | 116 -> view.TabOffset <- Unchecked.defaultof<_>
+    | 117 -> view.TabSide <- Unchecked.defaultof<_>
     | _ -> AdornmentViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ButtonPropHandler =
@@ -527,8 +530,6 @@ type internal ButtonPropHandler =
     |> Props.tryFind PKey.Button.NoPadding
     |> Option.iter (fun v -> view.NoPadding <- v)
 
-    props |> Props.tryFind PKey.Button.Text |> Option.iter (fun v -> view.Text <- v)
-
     // Events
     if props |> Props.exists PKey.Button.InitializingShadowStyle then
       terminalElement.TrySetEventHandler(PKey.Button.InitializingShadowStyle, view.InitializingShadowStyle)
@@ -537,11 +538,10 @@ type internal ButtonPropHandler =
     let view = terminalElement.View :?> Button
 
     match propertyId.Value with
-    | 117 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
-    | 118 -> view.IsDefault <- Unchecked.defaultof<_>
-    | 119 -> view.NoDecorations <- Unchecked.defaultof<_>
-    | 120 -> view.NoPadding <- Unchecked.defaultof<_>
-    | 121 -> view.Text <- ""
+    | 118 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
+    | 119 -> view.IsDefault <- Unchecked.defaultof<_>
+    | 120 -> view.NoDecorations <- Unchecked.defaultof<_>
+    | 121 -> view.NoPadding <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal CharMapPropHandler =
@@ -612,10 +612,6 @@ type internal CheckBoxPropHandler =
     |> Option.iter (fun v -> view.RadioStyle <- v)
 
     props
-    |> Props.tryFind PKey.CheckBox.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
-    props
     |> Props.tryFind PKey.CheckBox.Value
     |> Option.iter (fun v -> view.Value <- v)
 
@@ -636,8 +632,7 @@ type internal CheckBoxPropHandler =
     | 131 -> view.AllowCheckStateNone <- Unchecked.defaultof<_>
     | 132 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
     | 133 -> view.RadioStyle <- Unchecked.defaultof<_>
-    | 134 -> view.Text <- ""
-    | 135 -> view.Value <- Unchecked.defaultof<_>
+    | 134 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal CodePropHandler =
@@ -655,15 +650,12 @@ type internal CodePropHandler =
     |> Props.tryFind PKey.Code.SyntaxHighlighter
     |> Option.iter (fun v -> view.SyntaxHighlighter <- v)
 
-    props |> Props.tryFind PKey.Code.Text |> Option.iter (fun v -> view.Text <- v)
-
   static member clearProp(terminalElement: ViewBackedTerminalElement, propertyId: PropertyId) =
     let view = terminalElement.View :?> Code
 
     match propertyId.Value with
-    | 139 -> view.Language <- ""
-    | 140 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
-    | 141 -> view.Text <- ""
+    | 138 -> view.Language <- ""
+    | 139 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ColorPickerPropHandler =
@@ -680,10 +672,6 @@ type internal ColorPickerPropHandler =
     props
     |> Props.tryFind PKey.ColorPicker.Style
     |> Option.iter (fun v -> view.Style <- v)
-
-    props
-    |> Props.tryFind PKey.ColorPicker.Text
-    |> Option.iter (fun v -> view.Text <- v)
 
     props
     |> Props.tryFind PKey.ColorPicker.Value
@@ -703,10 +691,9 @@ type internal ColorPickerPropHandler =
     let view = terminalElement.View :?> ColorPicker
 
     match propertyId.Value with
-    | 142 -> view.SelectedColor <- Unchecked.defaultof<_>
-    | 143 -> view.Style <- Unchecked.defaultof<_>
-    | 144 -> view.Text <- ""
-    | 145 -> view.Value <- Unchecked.defaultof<_>
+    | 140 -> view.SelectedColor <- Unchecked.defaultof<_>
+    | 141 -> view.Style <- Unchecked.defaultof<_>
+    | 142 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ColorPicker16PropHandler =
@@ -750,11 +737,11 @@ type internal ColorPicker16PropHandler =
     let view = terminalElement.View :?> ColorPicker16
 
     match propertyId.Value with
-    | 149 -> view.BoxHeight <- Unchecked.defaultof<_>
-    | 150 -> view.BoxWidth <- Unchecked.defaultof<_>
-    | 151 -> view.Caret <- Unchecked.defaultof<_>
-    | 152 -> view.SelectedColor <- Unchecked.defaultof<_>
-    | 153 -> view.Value <- Unchecked.defaultof<_>
+    | 146 -> view.BoxHeight <- Unchecked.defaultof<_>
+    | 147 -> view.BoxWidth <- Unchecked.defaultof<_>
+    | 148 -> view.Caret <- Unchecked.defaultof<_>
+    | 149 -> view.SelectedColor <- Unchecked.defaultof<_>
+    | 150 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal DatePickerPropHandler =
@@ -767,10 +754,6 @@ type internal DatePickerPropHandler =
     props
     |> Props.tryFind PKey.DatePicker.Culture
     |> Option.iter (fun v -> view.Culture <- v)
-
-    props
-    |> Props.tryFind PKey.DatePicker.Text
-    |> Option.iter (fun v -> view.Text <- v)
 
     props
     |> Props.tryFind PKey.DatePicker.Value
@@ -790,9 +773,8 @@ type internal DatePickerPropHandler =
     let view = terminalElement.View :?> DatePicker
 
     match propertyId.Value with
-    | 157 -> view.Culture <- Unchecked.defaultof<_>
-    | 158 -> view.Text <- ""
-    | 159 -> view.Value <- Unchecked.defaultof<_>
+    | 154 -> view.Culture <- Unchecked.defaultof<_>
+    | 155 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal FrameViewPropHandler =
@@ -842,13 +824,13 @@ type internal GraphViewPropHandler =
     let view = terminalElement.View :?> GraphView
 
     match propertyId.Value with
-    | 163 -> view.AxisX <- Unchecked.defaultof<_>
-    | 164 -> view.AxisY <- Unchecked.defaultof<_>
-    | 165 -> view.CellSize <- Unchecked.defaultof<_>
-    | 166 -> view.GraphColor <- Unchecked.defaultof<_>
-    | 167 -> view.MarginBottom <- Unchecked.defaultof<_>
-    | 168 -> view.MarginLeft <- Unchecked.defaultof<_>
-    | 169 -> view.ScrollOffset <- Unchecked.defaultof<_>
+    | 159 -> view.AxisX <- Unchecked.defaultof<_>
+    | 160 -> view.AxisY <- Unchecked.defaultof<_>
+    | 161 -> view.CellSize <- Unchecked.defaultof<_>
+    | 162 -> view.GraphColor <- Unchecked.defaultof<_>
+    | 163 -> view.MarginBottom <- Unchecked.defaultof<_>
+    | 164 -> view.MarginLeft <- Unchecked.defaultof<_>
+    | 165 -> view.ScrollOffset <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal HexViewPropHandler =
@@ -889,11 +871,11 @@ type internal HexViewPropHandler =
     let view = terminalElement.View :?> HexView
 
     match propertyId.Value with
-    | 170 -> view.Address <- Unchecked.defaultof<_>
-    | 171 -> view.AddressWidth <- Unchecked.defaultof<_>
-    | 172 -> view.BytesPerLine <- Unchecked.defaultof<_>
-    | 173 -> view.ReadOnly <- Unchecked.defaultof<_>
-    | 174 -> view.Source <- Unchecked.defaultof<_>
+    | 166 -> view.Address <- Unchecked.defaultof<_>
+    | 167 -> view.AddressWidth <- Unchecked.defaultof<_>
+    | 168 -> view.BytesPerLine <- Unchecked.defaultof<_>
+    | 169 -> view.ReadOnly <- Unchecked.defaultof<_>
+    | 170 -> view.Source <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ImageViewPropHandler =
@@ -943,14 +925,14 @@ type internal ImageViewPropHandler =
     let view = terminalElement.View :?> ImageView
 
     match propertyId.Value with
-    | 177 -> view.AllowSixelUpscaling <- Unchecked.defaultof<_>
-    | 178 -> view.Image <- Unchecked.defaultof<_>
-    | 179 -> view.MaxSixelPaletteColors <- Unchecked.defaultof<_>
-    | 180 -> view.SixelEncoder <- Unchecked.defaultof<_>
-    | 181 -> view.UseBackgroundRendering <- Unchecked.defaultof<_>
-    | 182 -> view.UseRasterGraphics <- Unchecked.defaultof<_>
-    | 183 -> view.UseSixel <- Unchecked.defaultof<_>
-    | 184 -> view.ZoomLevel <- Unchecked.defaultof<_>
+    | 173 -> view.AllowSixelUpscaling <- Unchecked.defaultof<_>
+    | 174 -> view.Image <- Unchecked.defaultof<_>
+    | 175 -> view.MaxSixelPaletteColors <- Unchecked.defaultof<_>
+    | 176 -> view.SixelEncoder <- Unchecked.defaultof<_>
+    | 177 -> view.UseBackgroundRendering <- Unchecked.defaultof<_>
+    | 178 -> view.UseRasterGraphics <- Unchecked.defaultof<_>
+    | 179 -> view.UseSixel <- Unchecked.defaultof<_>
+    | 180 -> view.ZoomLevel <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal LabelPropHandler =
@@ -964,14 +946,11 @@ type internal LabelPropHandler =
     |> Props.tryFind PKey.Label.HotKeySpecifier
     |> Option.iter (fun v -> view.HotKeySpecifier <- v)
 
-    props |> Props.tryFind PKey.Label.Text |> Option.iter (fun v -> view.Text <- v)
-
   static member clearProp(terminalElement: ViewBackedTerminalElement, propertyId: PropertyId) =
     let view = terminalElement.View :?> Label
 
     match propertyId.Value with
-    | 186 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
-    | 187 -> view.Text <- ""
+    | 182 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal LegendAnnotationPropHandler =
@@ -1014,10 +993,10 @@ type internal LinePropHandler =
     let view = terminalElement.View :?> Line
 
     match propertyId.Value with
-    | 188 -> view.Length <- Unchecked.defaultof<_>
-    | 189 -> view.LineAttribute <- Unchecked.defaultof<_>
-    | 190 -> view.Orientation <- Unchecked.defaultof<_>
-    | 191 -> view.Style <- Unchecked.defaultof<_>
+    | 183 -> view.Length <- Unchecked.defaultof<_>
+    | 184 -> view.LineAttribute <- Unchecked.defaultof<_>
+    | 185 -> view.Orientation <- Unchecked.defaultof<_>
+    | 186 -> view.Style <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal LinearRangeViewBasePropHandler<'TOption, 'TValue> =
@@ -1062,10 +1041,6 @@ type internal LinearRangeViewBasePropHandler<'TOption, 'TValue> =
     props
     |> Props.tryFind PKey.LinearRangeViewBase<'TOption, 'TValue>.Style
     |> Option.iter (fun v -> view.Style <- v)
-
-    props
-    |> Props.tryFind PKey.LinearRangeViewBase<'TOption, 'TValue>.Text
-    |> Option.iter (fun v -> view.Text <- v)
 
     props
     |> Props.tryFind PKey.LinearRangeViewBase<'TOption, 'TValue>.UseMinimumSize
@@ -1206,18 +1181,17 @@ type internal LinearRangeViewBasePropHandler<'TOption, 'TValue> =
     let view = terminalElement.View :?> LinearRangeViewBase<'TOption, 'TValue>
 
     match propertyId.Value with
-    | 194 -> view.AllowEmpty <- Unchecked.defaultof<_>
-    | 195 -> view.FocusedOption <- Unchecked.defaultof<_>
-    | 196 -> view.LegendsOrientation <- Unchecked.defaultof<_>
-    | 197 -> view.MinimumInnerSpacing <- Unchecked.defaultof<_>
-    | 198 -> view.Options <- Unchecked.defaultof<_>
-    | 199 -> view.Orientation <- Unchecked.defaultof<_>
-    | 200 -> view.ShowEndSpacing <- Unchecked.defaultof<_>
-    | 201 -> view.ShowLegends <- Unchecked.defaultof<_>
-    | 202 -> view.Style <- Unchecked.defaultof<_>
-    | 203 -> view.Text <- ""
-    | 204 -> view.UseMinimumSize <- Unchecked.defaultof<_>
-    | 205 -> view.Value <- Unchecked.defaultof<_>
+    | 189 -> view.AllowEmpty <- Unchecked.defaultof<_>
+    | 190 -> view.FocusedOption <- Unchecked.defaultof<_>
+    | 191 -> view.LegendsOrientation <- Unchecked.defaultof<_>
+    | 192 -> view.MinimumInnerSpacing <- Unchecked.defaultof<_>
+    | 193 -> view.Options <- Unchecked.defaultof<_>
+    | 194 -> view.Orientation <- Unchecked.defaultof<_>
+    | 195 -> view.ShowEndSpacing <- Unchecked.defaultof<_>
+    | 196 -> view.ShowLegends <- Unchecked.defaultof<_>
+    | 197 -> view.Style <- Unchecked.defaultof<_>
+    | 198 -> view.UseMinimumSize <- Unchecked.defaultof<_>
+    | 199 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal LinearMultiSelectorPropHandler<'T> =
@@ -1235,7 +1209,7 @@ type internal LinearMultiSelectorPropHandler<'T> =
     let view = terminalElement.View :?> LinearMultiSelector<'T>
 
     match propertyId.Value with
-    | 222 -> view.Value <- Unchecked.defaultof<_>
+    | 216 -> view.Value <- Unchecked.defaultof<_>
     | _ -> LinearRangeViewBasePropHandler<'T, IReadOnlyList<'T>>.clearProp (terminalElement, propertyId)
 
 type internal LinearMultiSelectorPropHandler =
@@ -1269,9 +1243,9 @@ type internal LinearRangePropHandler<'T> =
     let view = terminalElement.View :?> LinearRange<'T>
 
     match propertyId.Value with
-    | 223 -> view.RangeAllowSingle <- Unchecked.defaultof<_>
-    | 224 -> view.RangeKind <- Unchecked.defaultof<_>
-    | 225 -> view.Value <- Unchecked.defaultof<_>
+    | 217 -> view.RangeAllowSingle <- Unchecked.defaultof<_>
+    | 218 -> view.RangeKind <- Unchecked.defaultof<_>
+    | 219 -> view.Value <- Unchecked.defaultof<_>
     | _ -> LinearRangeViewBasePropHandler<'T, LinearRangeSpan<'T>>.clearProp (terminalElement, propertyId)
 
 type internal LinearRangePropHandler =
@@ -1301,8 +1275,8 @@ type internal LinearSelectorPropHandler<'T> =
     let view = terminalElement.View :?> LinearSelector<'T>
 
     match propertyId.Value with
-    | 226 -> view.SelectedIndex <- Unchecked.defaultof<_>
-    | 227 -> view.Value <- Unchecked.defaultof<_>
+    | 220 -> view.SelectedIndex <- Unchecked.defaultof<_>
+    | 221 -> view.Value <- Unchecked.defaultof<_>
     | _ -> LinearRangeViewBasePropHandler<'T, 'T>.clearProp (terminalElement, propertyId)
 
 type internal LinearSelectorPropHandler =
@@ -1333,7 +1307,7 @@ type internal LinkPropHandler =
     let view = terminalElement.View :?> Link
 
     match propertyId.Value with
-    | 228 -> view.Url <- ""
+    | 222 -> view.Url <- ""
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ListViewPropHandler =
@@ -1390,12 +1364,12 @@ type internal ListViewPropHandler =
     let view = terminalElement.View :?> ListView
 
     match propertyId.Value with
-    | 231 -> view.KeystrokeNavigator <- Unchecked.defaultof<_>
-    | 232 -> view.MarkMultiple <- Unchecked.defaultof<_>
-    | 233 -> view.SelectedItem <- Unchecked.defaultof<_>
-    | 234 -> view.ShowMarks <- Unchecked.defaultof<_>
-    | 235 -> view.Source <- Unchecked.defaultof<_>
-    | 236 -> view.Value <- Unchecked.defaultof<_>
+    | 225 -> view.KeystrokeNavigator <- Unchecked.defaultof<_>
+    | 226 -> view.MarkMultiple <- Unchecked.defaultof<_>
+    | 227 -> view.SelectedItem <- Unchecked.defaultof<_>
+    | 228 -> view.ShowMarks <- Unchecked.defaultof<_>
+    | 229 -> view.Source <- Unchecked.defaultof<_>
+    | 230 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ListViewPropHandler<'T> =
@@ -1431,9 +1405,9 @@ type internal ListViewPropHandler<'T> =
     let view = terminalElement.View :?> ListView<'T>
 
     match propertyId.Value with
-    | 243 -> view.Index <- Unchecked.defaultof<_>
-    | 244 -> view.SelectedItem <- Unchecked.defaultof<_>
-    | 245 -> view.Value <- Unchecked.defaultof<_>
+    | 237 -> view.Index <- Unchecked.defaultof<_>
+    | 238 -> view.SelectedItem <- Unchecked.defaultof<_>
+    | 239 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ListViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MarginViewPropHandler =
@@ -1455,8 +1429,8 @@ type internal MarginViewPropHandler =
     let view = terminalElement.View :?> MarginView
 
     match propertyId.Value with
-    | 249 -> view.ShadowSize <- Unchecked.defaultof<_>
-    | 250 -> view.ShadowStyle <- Unchecked.defaultof<_>
+    | 243 -> view.ShadowSize <- Unchecked.defaultof<_>
+    | 244 -> view.ShadowStyle <- Unchecked.defaultof<_>
     | _ -> AdornmentViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MarkdownPropHandler =
@@ -1495,10 +1469,6 @@ type internal MarkdownPropHandler =
     |> Option.iter (fun v -> view.SyntaxHighlighter <- v)
 
     props
-    |> Props.tryFind PKey.Markdown.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
-    props
     |> Props.tryFind PKey.Markdown.UseThemeBackground
     |> Option.iter (fun v -> view.UseThemeBackground <- v)
 
@@ -1513,15 +1483,14 @@ type internal MarkdownPropHandler =
     let view = terminalElement.View :?> Markdown
 
     match propertyId.Value with
-    | 251 -> view.EnableSixelImages <- Unchecked.defaultof<_>
-    | 252 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
-    | 253 -> view.ImageLoader <- Unchecked.defaultof<_>
-    | 254 -> view.MarkdownPipeline <- Unchecked.defaultof<_>
-    | 255 -> view.ShowCopyButtons <- Unchecked.defaultof<_>
-    | 256 -> view.ShowHeadingPrefix <- Unchecked.defaultof<_>
-    | 257 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
-    | 258 -> view.Text <- ""
-    | 259 -> view.UseThemeBackground <- Unchecked.defaultof<_>
+    | 245 -> view.EnableSixelImages <- Unchecked.defaultof<_>
+    | 246 -> view.HotKeySpecifier <- Unchecked.defaultof<_>
+    | 247 -> view.ImageLoader <- Unchecked.defaultof<_>
+    | 248 -> view.MarkdownPipeline <- Unchecked.defaultof<_>
+    | 249 -> view.ShowCopyButtons <- Unchecked.defaultof<_>
+    | 250 -> view.ShowHeadingPrefix <- Unchecked.defaultof<_>
+    | 251 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
+    | 252 -> view.UseThemeBackground <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MarkdownCodeBlockPropHandler =
@@ -1548,10 +1517,6 @@ type internal MarkdownCodeBlockPropHandler =
     |> Option.iter (fun v -> view.SyntaxHighlighter <- v)
 
     props
-    |> Props.tryFind PKey.MarkdownCodeBlock.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
-    props
     |> Props.tryFind PKey.MarkdownCodeBlock.ThemeBackground
     |> Option.iter (fun v -> view.ThemeBackground <- v)
 
@@ -1559,12 +1524,11 @@ type internal MarkdownCodeBlockPropHandler =
     let view = terminalElement.View :?> MarkdownCodeBlock
 
     match propertyId.Value with
-    | 262 -> view.CodeLines <- Unchecked.defaultof<_>
-    | 263 -> view.Language <- ""
-    | 264 -> view.ShowCopyButton <- Unchecked.defaultof<_>
-    | 265 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
-    | 266 -> view.Text <- ""
-    | 267 -> view.ThemeBackground <- Unchecked.defaultof<_>
+    | 255 -> view.CodeLines <- Unchecked.defaultof<_>
+    | 256 -> view.Language <- ""
+    | 257 -> view.ShowCopyButton <- Unchecked.defaultof<_>
+    | 258 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
+    | 259 -> view.ThemeBackground <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MarkdownTablePropHandler =
@@ -1583,10 +1547,6 @@ type internal MarkdownTablePropHandler =
     |> Option.iter (fun v -> view.TableData <- v)
 
     props
-    |> Props.tryFind PKey.MarkdownTable.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
-    props
     |> Props.tryFind PKey.MarkdownTable.UseThemeBackground
     |> Option.iter (fun v -> view.UseThemeBackground <- v)
 
@@ -1598,10 +1558,9 @@ type internal MarkdownTablePropHandler =
     let view = terminalElement.View :?> MarkdownTable
 
     match propertyId.Value with
-    | 268 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
-    | 269 -> view.TableData <- Unchecked.defaultof<_>
-    | 270 -> view.Text <- ""
-    | 271 -> view.UseThemeBackground <- Unchecked.defaultof<_>
+    | 260 -> view.SyntaxHighlighter <- Unchecked.defaultof<_>
+    | 261 -> view.TableData <- Unchecked.defaultof<_>
+    | 262 -> view.UseThemeBackground <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MenuPropHandler =
@@ -1634,8 +1593,8 @@ type internal MenuPropHandler =
     let view = terminalElement.View :?> Menu
 
     match propertyId.Value with
-    | 273 -> view.SuperMenuItem <- Unchecked.defaultof<_>
-    | 275 -> view.Value <- Unchecked.defaultof<_>
+    | 264 -> view.SuperMenuItem <- Unchecked.defaultof<_>
+    | 266 -> view.Value <- Unchecked.defaultof<_>
     | _ -> BarPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MenuBarPropHandler =
@@ -1655,7 +1614,7 @@ type internal MenuBarPropHandler =
     let view = terminalElement.View :?> MenuBar
 
     match propertyId.Value with
-    | 281 -> view.Key <- Terminal.Gui.Input.Key.Empty
+    | 272 -> view.Key <- Terminal.Gui.Input.Key.Empty
     | _ -> MenuPropHandler.clearProp (terminalElement, propertyId)
 
 type internal NumericUpDownPropHandler<'T> =
@@ -1665,6 +1624,10 @@ type internal NumericUpDownPropHandler<'T> =
     let view = terminalElement.View :?> NumericUpDown<'T>
 
     // Properties
+    props
+    |> Props.tryFind PKey.NumericUpDown<'T>.CanEdit
+    |> Option.iter (fun v -> view.CanEdit <- v)
+
     props
     |> Props.tryFind PKey.NumericUpDown<'T>.Format
     |> Option.iter (fun v -> view.Format <- v)
@@ -1697,9 +1660,10 @@ type internal NumericUpDownPropHandler<'T> =
     let view = terminalElement.View :?> NumericUpDown<'T>
 
     match propertyId.Value with
-    | 283 -> view.Format <- ""
-    | 284 -> view.Increment <- Unchecked.defaultof<_>
-    | 285 -> view.Value <- Unchecked.defaultof<_>
+    | 274 -> view.CanEdit <- Unchecked.defaultof<_>
+    | 275 -> view.Format <- ""
+    | 276 -> view.Increment <- Unchecked.defaultof<_>
+    | 277 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal NumericUpDownPropHandler =
@@ -1741,9 +1705,9 @@ type internal PopoverImplPropHandler =
     let view = terminalElement.View :?> PopoverImpl
 
     match propertyId.Value with
-    | 291 -> view.Anchor <- Unchecked.defaultof<_>
-    | 292 -> view.Owner <- Unchecked.defaultof<_>
-    | 293 -> view.Target <- Unchecked.defaultof<_>
+    | 283 -> view.Anchor <- Unchecked.defaultof<_>
+    | 284 -> view.Owner <- Unchecked.defaultof<_>
+    | 285 -> view.Target <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal PopoverPropHandler<'TView, 'TResult
@@ -1770,8 +1734,8 @@ type internal PopoverPropHandler<'TView, 'TResult
     let view = terminalElement.View :?> Popover<'TView, 'TResult>
 
     match propertyId.Value with
-    | 294 -> view.ContentView <- Unchecked.defaultof<_>
-    | 296 -> view.ResultExtractor <- Unchecked.defaultof<_>
+    | 286 -> view.ContentView <- Unchecked.defaultof<_>
+    | 288 -> view.ResultExtractor <- Unchecked.defaultof<_>
     | _ -> PopoverImplPropHandler.clearProp (terminalElement, propertyId)
 
 type internal PopoverMenuPropHandler =
@@ -1801,9 +1765,9 @@ type internal PopoverMenuPropHandler =
     let view = terminalElement.View :?> PopoverMenu
 
     match propertyId.Value with
-    | 298 -> view.Key <- Terminal.Gui.Input.Key.Empty
-    | 299 -> view.MouseFlags <- Unchecked.defaultof<_>
-    | 300 -> view.Root <- Unchecked.defaultof<_>
+    | 290 -> view.Key <- Terminal.Gui.Input.Key.Empty
+    | 291 -> view.MouseFlags <- Unchecked.defaultof<_>
+    | 292 -> view.Root <- Unchecked.defaultof<_>
     | _ ->
       PopoverPropHandler<Terminal.Gui.Views.Menu, Terminal.Gui.Views.MenuItem>.clearProp (terminalElement, propertyId)
 
@@ -1838,21 +1802,16 @@ type internal ProgressBarPropHandler =
     |> Props.tryFind PKey.ProgressBar.SyncWithTerminal
     |> Option.iter (fun v -> view.SyncWithTerminal <- v)
 
-    props
-    |> Props.tryFind PKey.ProgressBar.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
   static member clearProp(terminalElement: ViewBackedTerminalElement, propertyId: PropertyId) =
     let view = terminalElement.View :?> ProgressBar
 
     match propertyId.Value with
-    | 303 -> view.BidirectionalMarquee <- Unchecked.defaultof<_>
-    | 304 -> view.Fraction <- Unchecked.defaultof<_>
-    | 305 -> view.ProgressBarFormat <- Unchecked.defaultof<_>
-    | 306 -> view.ProgressBarStyle <- Unchecked.defaultof<_>
-    | 307 -> view.SegmentCharacter <- Unchecked.defaultof<_>
-    | 308 -> view.SyncWithTerminal <- Unchecked.defaultof<_>
-    | 309 -> view.Text <- ""
+    | 295 -> view.BidirectionalMarquee <- Unchecked.defaultof<_>
+    | 296 -> view.Fraction <- Unchecked.defaultof<_>
+    | 297 -> view.ProgressBarFormat <- Unchecked.defaultof<_>
+    | 298 -> view.ProgressBarStyle <- Unchecked.defaultof<_>
+    | 299 -> view.SegmentCharacter <- Unchecked.defaultof<_>
+    | 300 -> view.SyncWithTerminal <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal RunnablePropHandler =
@@ -1884,8 +1843,8 @@ type internal RunnablePropHandler =
     let view = terminalElement.View :?> Runnable
 
     match propertyId.Value with
-    | 310 -> view.Result <- Unchecked.defaultof<_>
-    | 311 -> view.StopRequested <- Unchecked.defaultof<_>
+    | 301 -> view.Result <- Unchecked.defaultof<_>
+    | 302 -> view.StopRequested <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal RunnablePropHandler<'TResult> =
@@ -1903,7 +1862,7 @@ type internal RunnablePropHandler<'TResult> =
     let view = terminalElement.View :?> Runnable<'TResult>
 
     match propertyId.Value with
-    | 315 -> view.Result <- Unchecked.defaultof<_>
+    | 306 -> view.Result <- Unchecked.defaultof<_>
     | _ -> RunnablePropHandler.clearProp (terminalElement, propertyId)
 
 type internal DialogPropHandler<'TResult> =
@@ -1929,9 +1888,9 @@ type internal DialogPropHandler<'TResult> =
     let view = terminalElement.View :?> Dialog<'TResult>
 
     match propertyId.Value with
-    | 316 -> view.ButtonAlignment <- Unchecked.defaultof<_>
-    | 317 -> view.ButtonAlignmentModes <- Unchecked.defaultof<_>
-    | 318 -> view.Buttons <- Unchecked.defaultof<_>
+    | 307 -> view.ButtonAlignment <- Unchecked.defaultof<_>
+    | 308 -> view.ButtonAlignmentModes <- Unchecked.defaultof<_>
+    | 309 -> view.Buttons <- Unchecked.defaultof<_>
     | _ -> RunnablePropHandler<'TResult>.clearProp (terminalElement, propertyId)
 
 type internal RunnableWrapperPropHandler<'TView, 'TResult
@@ -1950,7 +1909,7 @@ type internal RunnableWrapperPropHandler<'TView, 'TResult
     let view = terminalElement.View :?> RunnableWrapper<'TView, 'TResult>
 
     match propertyId.Value with
-    | 319 -> view.ResultExtractor <- Unchecked.defaultof<_>
+    | 310 -> view.ResultExtractor <- Unchecked.defaultof<_>
     | _ -> RunnablePropHandler<'TResult>.clearProp (terminalElement, propertyId)
 
 type internal DialogPropHandler =
@@ -1968,7 +1927,7 @@ type internal DialogPropHandler =
     let view = terminalElement.View :?> Dialog
 
     match propertyId.Value with
-    | 320 -> view.Result <- Unchecked.defaultof<_>
+    | 311 -> view.Result <- Unchecked.defaultof<_>
     | _ -> DialogPropHandler<int>.clearProp (terminalElement, propertyId)
 
 type internal FileDialogPropHandler =
@@ -2014,13 +1973,13 @@ type internal FileDialogPropHandler =
     let view = terminalElement.View :?> FileDialog
 
     match propertyId.Value with
-    | 321 -> view.AllowedTypes <- Unchecked.defaultof<_>
-    | 322 -> view.AllowsMultipleSelection <- Unchecked.defaultof<_>
-    | 323 -> view.FileOperationsHandler <- Unchecked.defaultof<_>
-    | 324 -> view.MustExist <- Unchecked.defaultof<_>
-    | 325 -> view.OpenMode <- Unchecked.defaultof<_>
-    | 326 -> view.Path <- ""
-    | 327 -> view.SearchMatcher <- Unchecked.defaultof<_>
+    | 312 -> view.AllowedTypes <- Unchecked.defaultof<_>
+    | 313 -> view.AllowsMultipleSelection <- Unchecked.defaultof<_>
+    | 314 -> view.FileOperationsHandler <- Unchecked.defaultof<_>
+    | 315 -> view.MustExist <- Unchecked.defaultof<_>
+    | 316 -> view.OpenMode <- Unchecked.defaultof<_>
+    | 317 -> view.Path <- ""
+    | 318 -> view.SearchMatcher <- Unchecked.defaultof<_>
     | _ -> DialogPropHandler<IReadOnlyList<string>>.clearProp (terminalElement, propertyId)
 
 type internal PromptPropHandler<'TView, 'TResult
@@ -2039,7 +1998,7 @@ type internal PromptPropHandler<'TView, 'TResult
     let view = terminalElement.View :?> Prompt<'TView, 'TResult>
 
     match propertyId.Value with
-    | 329 -> view.ResultExtractor <- Unchecked.defaultof<_>
+    | 320 -> view.ResultExtractor <- Unchecked.defaultof<_>
     | _ -> DialogPropHandler<'TResult>.clearProp (terminalElement, propertyId)
 
 type internal OpenDialogPropHandler =
@@ -2057,7 +2016,7 @@ type internal OpenDialogPropHandler =
     let view = terminalElement.View :?> OpenDialog
 
     match propertyId.Value with
-    | 330 -> view.OpenMode <- Unchecked.defaultof<_>
+    | 321 -> view.OpenMode <- Unchecked.defaultof<_>
     | _ -> FileDialogPropHandler.clearProp (terminalElement, propertyId)
 
 type internal SaveDialogPropHandler =
@@ -2128,12 +2087,12 @@ type internal ScrollBarPropHandler =
     let view = terminalElement.View :?> ScrollBar
 
     match propertyId.Value with
-    | 331 -> view.Increment <- Unchecked.defaultof<_>
-    | 332 -> view.Orientation <- Unchecked.defaultof<_>
-    | 333 -> view.ScrollableContentSize <- Unchecked.defaultof<_>
-    | 334 -> view.Value <- Unchecked.defaultof<_>
-    | 335 -> view.VisibilityMode <- Unchecked.defaultof<_>
-    | 336 -> view.VisibleContentSize <- Unchecked.defaultof<_>
+    | 322 -> view.Increment <- Unchecked.defaultof<_>
+    | 323 -> view.Orientation <- Unchecked.defaultof<_>
+    | 324 -> view.ScrollableContentSize <- Unchecked.defaultof<_>
+    | 325 -> view.Value <- Unchecked.defaultof<_>
+    | 326 -> view.VisibilityMode <- Unchecked.defaultof<_>
+    | 327 -> view.VisibleContentSize <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ScrollButtonPropHandler =
@@ -2162,8 +2121,8 @@ type internal ScrollButtonPropHandler =
     let view = terminalElement.View :?> ScrollButton
 
     match propertyId.Value with
-    | 345 -> view.Direction <- Unchecked.defaultof<_>
-    | 346 -> view.Orientation <- Unchecked.defaultof<_>
+    | 336 -> view.Direction <- Unchecked.defaultof<_>
+    | 337 -> view.Orientation <- Unchecked.defaultof<_>
     | _ -> ButtonPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ScrollSliderPropHandler =
@@ -2226,12 +2185,12 @@ type internal ScrollSliderPropHandler =
     let view = terminalElement.View :?> ScrollSlider
 
     match propertyId.Value with
-    | 349 -> view.Orientation <- Unchecked.defaultof<_>
-    | 350 -> view.Position <- Unchecked.defaultof<_>
-    | 351 -> view.Size <- Unchecked.defaultof<_>
-    | 352 -> view.SliderPadding <- Unchecked.defaultof<_>
-    | 353 -> view.Value <- Unchecked.defaultof<_>
-    | 354 -> view.VisibleContentSize <- Unchecked.defaultof<_>
+    | 340 -> view.Orientation <- Unchecked.defaultof<_>
+    | 341 -> view.Position <- Unchecked.defaultof<_>
+    | 342 -> view.Size <- Unchecked.defaultof<_>
+    | 343 -> view.SliderPadding <- Unchecked.defaultof<_>
+    | 344 -> view.Value <- Unchecked.defaultof<_>
+    | 345 -> view.VisibleContentSize <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal SelectorBasePropHandler =
@@ -2293,14 +2252,14 @@ type internal SelectorBasePropHandler =
     let view = terminalElement.View :?> SelectorBase
 
     match propertyId.Value with
-    | 363 -> view.DoubleClickAccepts <- Unchecked.defaultof<_>
-    | 364 -> view.HorizontalSpace <- Unchecked.defaultof<_>
-    | 365 -> view.Labels <- Unchecked.defaultof<_>
-    | 366 -> view.Orientation <- Unchecked.defaultof<_>
-    | 367 -> view.Styles <- Unchecked.defaultof<_>
-    | 368 -> view.TabBehavior <- Unchecked.defaultof<_>
-    | 369 -> view.Value <- Unchecked.defaultof<_>
-    | 370 -> view.Values <- Unchecked.defaultof<_>
+    | 354 -> view.DoubleClickAccepts <- Unchecked.defaultof<_>
+    | 355 -> view.HorizontalSpace <- Unchecked.defaultof<_>
+    | 356 -> view.Labels <- Unchecked.defaultof<_>
+    | 357 -> view.Orientation <- Unchecked.defaultof<_>
+    | 358 -> view.Styles <- Unchecked.defaultof<_>
+    | 359 -> view.TabBehavior <- Unchecked.defaultof<_>
+    | 360 -> view.Value <- Unchecked.defaultof<_>
+    | 361 -> view.Values <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal FlagSelectorPropHandler =
@@ -2318,7 +2277,7 @@ type internal FlagSelectorPropHandler =
     let view = terminalElement.View :?> FlagSelector
 
     match propertyId.Value with
-    | 376 -> view.Value <- Unchecked.defaultof<_>
+    | 367 -> view.Value <- Unchecked.defaultof<_>
     | _ -> SelectorBasePropHandler.clearProp (terminalElement, propertyId)
 
 type internal OptionSelectorPropHandler =
@@ -2336,7 +2295,7 @@ type internal OptionSelectorPropHandler =
     let view = terminalElement.View :?> OptionSelector
 
     match propertyId.Value with
-    | 377 -> view.FocusedItem <- Unchecked.defaultof<_>
+    | 368 -> view.FocusedItem <- Unchecked.defaultof<_>
     | _ -> SelectorBasePropHandler.clearProp (terminalElement, propertyId)
 
 type internal FlagSelectorPropHandler<'TFlagsEnum
@@ -2362,7 +2321,7 @@ type internal FlagSelectorPropHandler<'TFlagsEnum
     let view = terminalElement.View :?> FlagSelector<'TFlagsEnum>
 
     match propertyId.Value with
-    | 378 -> view.Value <- Unchecked.defaultof<_>
+    | 369 -> view.Value <- Unchecked.defaultof<_>
     | _ -> FlagSelectorPropHandler.clearProp (terminalElement, propertyId)
 
 type internal OptionSelectorPropHandler<'TEnum
@@ -2389,8 +2348,8 @@ type internal OptionSelectorPropHandler<'TEnum
     let view = terminalElement.View :?> OptionSelector<'TEnum>
 
     match propertyId.Value with
-    | 380 -> view.Value <- Unchecked.defaultof<_>
-    | 381 -> view.Values <- Unchecked.defaultof<_>
+    | 371 -> view.Value <- Unchecked.defaultof<_>
+    | 372 -> view.Values <- Unchecked.defaultof<_>
     | _ -> OptionSelectorPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ShortcutPropHandler =
@@ -2438,10 +2397,6 @@ type internal ShortcutPropHandler =
     |> Props.tryFind PKey.Shortcut.TargetView
     |> Option.iter (fun v -> view.TargetView <- v)
 
-    props
-    |> Props.tryFind PKey.Shortcut.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
     // Events
     if props |> Props.exists PKey.Shortcut.OrientationChanged then
       terminalElement.TrySetEventHandler(PKey.Shortcut.OrientationChanged, view.OrientationChanged)
@@ -2453,17 +2408,16 @@ type internal ShortcutPropHandler =
     let view = terminalElement.View :?> Shortcut
 
     match propertyId.Value with
-    | 383 -> view.Action <- Unchecked.defaultof<_>
-    | 384 -> view.AlignmentModes <- Unchecked.defaultof<_>
-    | 385 -> view.BindKeyToApplication <- Unchecked.defaultof<_>
-    | 386 -> view.Command <- Unchecked.defaultof<_>
-    | 387 -> view.CommandView <- Unchecked.defaultof<_>
-    | 389 -> view.HelpText <- ""
-    | 390 -> view.Key <- Terminal.Gui.Input.Key.Empty
-    | 391 -> view.MinimumKeyTextSize <- Unchecked.defaultof<_>
-    | 392 -> view.Orientation <- Unchecked.defaultof<_>
-    | 393 -> view.TargetView <- Unchecked.defaultof<_>
-    | 395 -> view.Text <- ""
+    | 374 -> view.Action <- Unchecked.defaultof<_>
+    | 375 -> view.AlignmentModes <- Unchecked.defaultof<_>
+    | 376 -> view.BindKeyToApplication <- Unchecked.defaultof<_>
+    | 377 -> view.Command <- Unchecked.defaultof<_>
+    | 378 -> view.CommandView <- Unchecked.defaultof<_>
+    | 380 -> view.HelpText <- ""
+    | 381 -> view.Key <- Terminal.Gui.Input.Key.Empty
+    | 382 -> view.MinimumKeyTextSize <- Unchecked.defaultof<_>
+    | 383 -> view.Orientation <- Unchecked.defaultof<_>
+    | 384 -> view.TargetView <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MenuItemPropHandler =
@@ -2481,7 +2435,7 @@ type internal MenuItemPropHandler =
     let view = terminalElement.View :?> MenuItem
 
     match propertyId.Value with
-    | 398 -> view.SubMenu <- Unchecked.defaultof<_>
+    | 388 -> view.SubMenu <- Unchecked.defaultof<_>
     | _ -> ShortcutPropHandler.clearProp (terminalElement, propertyId)
 
 type internal MenuBarItemPropHandler =
@@ -2510,8 +2464,8 @@ type internal MenuBarItemPropHandler =
     let view = terminalElement.View :?> MenuBarItem
 
     match propertyId.Value with
-    | 400 -> view.PopoverMenu <- Unchecked.defaultof<_>
-    | 402 -> view.PopoverMenuOpen <- Unchecked.defaultof<_>
+    | 390 -> view.PopoverMenu <- Unchecked.defaultof<_>
+    | 392 -> view.PopoverMenuOpen <- Unchecked.defaultof<_>
     | _ -> MenuItemPropHandler.clearProp (terminalElement, propertyId)
 
 type internal SpinnerViewPropHandler =
@@ -2553,13 +2507,13 @@ type internal SpinnerViewPropHandler =
     let view = terminalElement.View :?> SpinnerView
 
     match propertyId.Value with
-    | 405 -> view.AutoSpin <- Unchecked.defaultof<_>
-    | 406 -> view.Sequence <- Unchecked.defaultof<_>
-    | 407 -> view.SpinBounce <- Unchecked.defaultof<_>
-    | 408 -> view.SpinDelay <- Unchecked.defaultof<_>
-    | 409 -> view.SpinReverse <- Unchecked.defaultof<_>
-    | 410 -> view.Style <- Unchecked.defaultof<_>
-    | 411 -> view.SyncWithTerminal <- Unchecked.defaultof<_>
+    | 395 -> view.AutoSpin <- Unchecked.defaultof<_>
+    | 396 -> view.Sequence <- Unchecked.defaultof<_>
+    | 397 -> view.SpinBounce <- Unchecked.defaultof<_>
+    | 398 -> view.SpinDelay <- Unchecked.defaultof<_>
+    | 399 -> view.SpinReverse <- Unchecked.defaultof<_>
+    | 400 -> view.Style <- Unchecked.defaultof<_>
+    | 401 -> view.SyncWithTerminal <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal StatusBarPropHandler =
@@ -2643,19 +2597,19 @@ type internal TableViewPropHandler =
     let view = terminalElement.View :?> TableView
 
     match propertyId.Value with
-    | 412 -> view.CollectionNavigator <- Unchecked.defaultof<_>
-    | 413 -> view.ColumnOffset <- Unchecked.defaultof<_>
-    | 414 -> view.FullRowSelect <- Unchecked.defaultof<_>
-    | 415 -> view.MaxCellWidth <- Unchecked.defaultof<_>
-    | 416 -> view.MinCellWidth <- Unchecked.defaultof<_>
-    | 417 -> view.MultiSelect <- Unchecked.defaultof<_>
-    | 418 -> view.NullSymbol <- ""
-    | 419 -> view.RowOffset <- Unchecked.defaultof<_>
-    | 420 -> view.SeparatorSymbol <- Unchecked.defaultof<_>
-    | 421 -> view.Style <- Unchecked.defaultof<_>
-    | 422 -> view.Table <- Unchecked.defaultof<_>
-    | 423 -> view.UseAllRowsForContentCalculation <- Unchecked.defaultof<_>
-    | 424 -> view.Value <- Unchecked.defaultof<_>
+    | 402 -> view.CollectionNavigator <- Unchecked.defaultof<_>
+    | 403 -> view.ColumnOffset <- Unchecked.defaultof<_>
+    | 404 -> view.FullRowSelect <- Unchecked.defaultof<_>
+    | 405 -> view.MaxCellWidth <- Unchecked.defaultof<_>
+    | 406 -> view.MinCellWidth <- Unchecked.defaultof<_>
+    | 407 -> view.MultiSelect <- Unchecked.defaultof<_>
+    | 408 -> view.NullSymbol <- ""
+    | 409 -> view.RowOffset <- Unchecked.defaultof<_>
+    | 410 -> view.SeparatorSymbol <- Unchecked.defaultof<_>
+    | 411 -> view.Style <- Unchecked.defaultof<_>
+    | 412 -> view.Table <- Unchecked.defaultof<_>
+    | 413 -> view.UseAllRowsForContentCalculation <- Unchecked.defaultof<_>
+    | 414 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TabsPropHandler =
@@ -2701,12 +2655,12 @@ type internal TabsPropHandler =
     let view = terminalElement.View :?> Tabs
 
     match propertyId.Value with
-    | 428 -> view.ScrollOffset <- Unchecked.defaultof<_>
-    | 429 -> view.TabDepth <- Unchecked.defaultof<_>
-    | 430 -> view.TabLineStyle <- Unchecked.defaultof<_>
-    | 431 -> view.TabSide <- Unchecked.defaultof<_>
-    | 432 -> view.TabSpacing <- Unchecked.defaultof<_>
-    | 433 -> view.Value <- Unchecked.defaultof<_>
+    | 418 -> view.ScrollOffset <- Unchecked.defaultof<_>
+    | 419 -> view.TabDepth <- Unchecked.defaultof<_>
+    | 420 -> view.TabLineStyle <- Unchecked.defaultof<_>
+    | 421 -> view.TabSide <- Unchecked.defaultof<_>
+    | 422 -> view.TabSpacing <- Unchecked.defaultof<_>
+    | 423 -> view.Value <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TextFieldPropHandler =
@@ -2741,10 +2695,6 @@ type internal TextFieldPropHandler =
     |> Option.iter (fun v -> view.SelectedStart <- v)
 
     props
-    |> Props.tryFind PKey.TextField.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
-    props
     |> Props.tryFind PKey.TextField.UseSameRuneTypeForWords
     |> Option.iter (fun v -> view.UseSameRuneTypeForWords <- v)
 
@@ -2773,16 +2723,15 @@ type internal TextFieldPropHandler =
     let view = terminalElement.View :?> TextField
 
     match propertyId.Value with
-    | 438 -> view.Autocomplete <- Unchecked.defaultof<_>
-    | 439 -> view.InsertionPoint <- Unchecked.defaultof<_>
-    | 440 -> view.ReadOnly <- Unchecked.defaultof<_>
-    | 441 -> view.Secret <- Unchecked.defaultof<_>
-    | 442 -> view.SelectWordOnlyOnDoubleClick <- Unchecked.defaultof<_>
-    | 443 -> view.SelectedStart <- Unchecked.defaultof<_>
-    | 444 -> view.Text <- ""
-    | 445 -> view.UseSameRuneTypeForWords <- Unchecked.defaultof<_>
-    | 446 -> view.Used <- Unchecked.defaultof<_>
-    | 447 -> view.Value <- ""
+    | 428 -> view.Autocomplete <- Unchecked.defaultof<_>
+    | 429 -> view.InsertionPoint <- Unchecked.defaultof<_>
+    | 430 -> view.ReadOnly <- Unchecked.defaultof<_>
+    | 431 -> view.Secret <- Unchecked.defaultof<_>
+    | 432 -> view.SelectWordOnlyOnDoubleClick <- Unchecked.defaultof<_>
+    | 433 -> view.SelectedStart <- Unchecked.defaultof<_>
+    | 434 -> view.UseSameRuneTypeForWords <- Unchecked.defaultof<_>
+    | 435 -> view.Used <- Unchecked.defaultof<_>
+    | 436 -> view.Value <- ""
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal DropDownListPropHandler =
@@ -2800,7 +2749,7 @@ type internal DropDownListPropHandler =
     let view = terminalElement.View :?> DropDownList
 
     match propertyId.Value with
-    | 452 -> view.Source <- Unchecked.defaultof<_>
+    | 441 -> view.Source <- Unchecked.defaultof<_>
     | _ -> TextFieldPropHandler.clearProp (terminalElement, propertyId)
 
 type internal DropDownListPropHandler<'TEnum
@@ -2823,7 +2772,7 @@ type internal DropDownListPropHandler<'TEnum
     let view = terminalElement.View :?> DropDownList<'TEnum>
 
     match propertyId.Value with
-    | 453 -> view.Value <- Unchecked.defaultof<_>
+    | 442 -> view.Value <- Unchecked.defaultof<_>
     | _ -> DropDownListPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TextValidateFieldPropHandler =
@@ -2836,10 +2785,6 @@ type internal TextValidateFieldPropHandler =
     props
     |> Props.tryFind PKey.TextValidateField.Provider
     |> Option.iter (fun v -> view.Provider <- v)
-
-    props
-    |> Props.tryFind PKey.TextValidateField.Text
-    |> Option.iter (fun v -> view.Text <- v)
 
     props
     |> Props.tryFind PKey.TextValidateField.Value
@@ -2859,9 +2804,8 @@ type internal TextValidateFieldPropHandler =
     let view = terminalElement.View :?> TextValidateField
 
     match propertyId.Value with
-    | 455 -> view.Provider <- Unchecked.defaultof<_>
-    | 456 -> view.Text <- ""
-    | 457 -> view.Value <- ""
+    | 444 -> view.Provider <- Unchecked.defaultof<_>
+    | 445 -> view.Value <- ""
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal DateEditorPropHandler =
@@ -2893,8 +2837,8 @@ type internal DateEditorPropHandler =
     let view = terminalElement.View :?> DateEditor
 
     match propertyId.Value with
-    | 461 -> view.Format <- Unchecked.defaultof<_>
-    | 462 -> view.Value <- Unchecked.defaultof<_>
+    | 449 -> view.Format <- Unchecked.defaultof<_>
+    | 450 -> view.Value <- Unchecked.defaultof<_>
     | _ -> TextValidateFieldPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TextViewPropHandler =
@@ -2994,22 +2938,22 @@ type internal TextViewPropHandler =
     let view = terminalElement.View :?> TextView
 
     match propertyId.Value with
-    | 466 -> view.EnterKeyAddsLine <- Unchecked.defaultof<_>
-    | 467 -> view.InheritsPreviousAttribute <- Unchecked.defaultof<_>
-    | 468 -> view.InsertionPoint <- Unchecked.defaultof<_>
-    | 469 -> view.IsSelecting <- Unchecked.defaultof<_>
-    | 470 -> view.Multiline <- Unchecked.defaultof<_>
-    | 471 -> view.ReadOnly <- Unchecked.defaultof<_>
-    | 472 -> view.ScrollBars <- Unchecked.defaultof<_>
-    | 473 -> view.SelectWordOnlyOnDoubleClick <- Unchecked.defaultof<_>
-    | 474 -> view.SelectionStartColumn <- Unchecked.defaultof<_>
-    | 475 -> view.SelectionStartRow <- Unchecked.defaultof<_>
-    | 476 -> view.TabKeyAddsTab <- Unchecked.defaultof<_>
-    | 477 -> view.TabWidth <- Unchecked.defaultof<_>
-    | 478 -> view.Text <- ""
-    | 479 -> view.UseSameRuneTypeForWords <- Unchecked.defaultof<_>
-    | 480 -> view.Used <- Unchecked.defaultof<_>
-    | 481 -> view.WordWrap <- Unchecked.defaultof<_>
+    | 454 -> view.EnterKeyAddsLine <- Unchecked.defaultof<_>
+    | 455 -> view.InheritsPreviousAttribute <- Unchecked.defaultof<_>
+    | 456 -> view.InsertionPoint <- Unchecked.defaultof<_>
+    | 457 -> view.IsSelecting <- Unchecked.defaultof<_>
+    | 458 -> view.Multiline <- Unchecked.defaultof<_>
+    | 459 -> view.ReadOnly <- Unchecked.defaultof<_>
+    | 460 -> view.ScrollBars <- Unchecked.defaultof<_>
+    | 461 -> view.SelectWordOnlyOnDoubleClick <- Unchecked.defaultof<_>
+    | 462 -> view.SelectionStartColumn <- Unchecked.defaultof<_>
+    | 463 -> view.SelectionStartRow <- Unchecked.defaultof<_>
+    | 464 -> view.TabKeyAddsTab <- Unchecked.defaultof<_>
+    | 465 -> view.TabWidth <- Unchecked.defaultof<_>
+    | 466 -> view.Text <- ""
+    | 467 -> view.UseSameRuneTypeForWords <- Unchecked.defaultof<_>
+    | 468 -> view.Used <- Unchecked.defaultof<_>
+    | 469 -> view.WordWrap <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TimeEditorPropHandler =
@@ -3041,8 +2985,8 @@ type internal TimeEditorPropHandler =
     let view = terminalElement.View :?> TimeEditor
 
     match propertyId.Value with
-    | 488 -> view.Format <- Unchecked.defaultof<_>
-    | 489 -> view.Value <- Unchecked.defaultof<_>
+    | 476 -> view.Format <- Unchecked.defaultof<_>
+    | 477 -> view.Value <- Unchecked.defaultof<_>
     | _ -> TextValidateFieldPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TitleViewPropHandler =
@@ -3072,10 +3016,6 @@ type internal TitleViewPropHandler =
     |> Props.tryFind PKey.TitleView.TabSide
     |> Option.iter (fun v -> view.TabSide <- v)
 
-    props
-    |> Props.tryFind PKey.TitleView.Text
-    |> Option.iter (fun v -> view.Text <- v)
-
     // Events
     if props |> Props.exists PKey.TitleView.OrientationChanged then
       terminalElement.TrySetEventHandler(PKey.TitleView.OrientationChanged, view.OrientationChanged)
@@ -3087,12 +3027,11 @@ type internal TitleViewPropHandler =
     let view = terminalElement.View :?> TitleView
 
     match propertyId.Value with
-    | 493 -> view.Direction <- Unchecked.defaultof<_>
-    | 494 -> view.MeasuredTabLength <- Unchecked.defaultof<_>
-    | 495 -> view.Orientation <- Unchecked.defaultof<_>
-    | 496 -> view.TabDepth <- Unchecked.defaultof<_>
-    | 497 -> view.TabSide <- Unchecked.defaultof<_>
-    | 498 -> view.Text <- ""
+    | 481 -> view.Direction <- Unchecked.defaultof<_>
+    | 482 -> view.MeasuredTabLength <- Unchecked.defaultof<_>
+    | 483 -> view.Orientation <- Unchecked.defaultof<_>
+    | 484 -> view.TabDepth <- Unchecked.defaultof<_>
+    | 485 -> view.TabSide <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal ToolTipHostPropHandler<'TView when 'TView: (new: unit -> 'TView) and 'TView :> Terminal.Gui.ViewBase.View>
@@ -3111,7 +3050,7 @@ type internal ToolTipHostPropHandler<'TView when 'TView: (new: unit -> 'TView) a
     let view = terminalElement.View :?> ToolTipHost<'TView>
 
     match propertyId.Value with
-    | 501 -> view.ContentView <- Unchecked.defaultof<_>
+    | 488 -> view.ContentView <- Unchecked.defaultof<_>
     | _ -> PopoverImplPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TreeViewPropHandler<'T when 'T: not struct> =
@@ -3183,18 +3122,18 @@ type internal TreeViewPropHandler<'T when 'T: not struct> =
     let view = terminalElement.View :?> TreeView<'T>
 
     match propertyId.Value with
-    | 503 -> view.AllowLetterBasedNavigation <- Unchecked.defaultof<_>
-    | 504 -> view.AspectGetter <- Unchecked.defaultof<_>
-    | 505 -> view.CheckboxMode <- Unchecked.defaultof<_>
-    | 506 -> view.ColorGetter <- Unchecked.defaultof<_>
-    | 507 -> view.Filter <- Unchecked.defaultof<_>
-    | 508 -> view.MaxDepth <- Unchecked.defaultof<_>
-    | 509 -> view.MultiSelect <- Unchecked.defaultof<_>
-    | 510 -> view.ScrollOffsetHorizontal <- Unchecked.defaultof<_>
-    | 511 -> view.ScrollOffsetVertical <- Unchecked.defaultof<_>
-    | 512 -> view.SelectedObject <- Unchecked.defaultof<_>
-    | 513 -> view.Style <- Unchecked.defaultof<_>
-    | 514 -> view.TreeBuilder <- Unchecked.defaultof<_>
+    | 490 -> view.AllowLetterBasedNavigation <- Unchecked.defaultof<_>
+    | 491 -> view.AspectGetter <- Unchecked.defaultof<_>
+    | 492 -> view.CheckboxMode <- Unchecked.defaultof<_>
+    | 493 -> view.ColorGetter <- Unchecked.defaultof<_>
+    | 494 -> view.Filter <- Unchecked.defaultof<_>
+    | 495 -> view.MaxDepth <- Unchecked.defaultof<_>
+    | 496 -> view.MultiSelect <- Unchecked.defaultof<_>
+    | 497 -> view.ScrollOffsetHorizontal <- Unchecked.defaultof<_>
+    | 498 -> view.ScrollOffsetVertical <- Unchecked.defaultof<_>
+    | 499 -> view.SelectedObject <- Unchecked.defaultof<_>
+    | 500 -> view.Style <- Unchecked.defaultof<_>
+    | 501 -> view.TreeBuilder <- Unchecked.defaultof<_>
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)
 
 type internal TreeViewPropHandler =
@@ -3241,7 +3180,7 @@ type internal WizardPropHandler =
     let view = terminalElement.View :?> Wizard
 
     match propertyId.Value with
-    | 518 -> view.CurrentStep <- Unchecked.defaultof<_>
+    | 505 -> view.CurrentStep <- Unchecked.defaultof<_>
     | _ -> DialogPropHandler.clearProp (terminalElement, propertyId)
 
 type internal WizardStepPropHandler =
@@ -3267,7 +3206,7 @@ type internal WizardStepPropHandler =
     let view = terminalElement.View :?> WizardStep
 
     match propertyId.Value with
-    | 524 -> view.BackButtonText <- ""
-    | 525 -> view.HelpText <- ""
-    | 526 -> view.NextButtonText <- ""
+    | 511 -> view.BackButtonText <- ""
+    | 512 -> view.HelpText <- ""
+    | 513 -> view.NextButtonText <- ""
     | _ -> ViewPropHandler.clearProp (terminalElement, propertyId)

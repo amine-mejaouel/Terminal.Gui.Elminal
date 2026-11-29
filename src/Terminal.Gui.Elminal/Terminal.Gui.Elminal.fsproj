@@ -17,7 +17,7 @@
     <Authors>Amine Mejaouel</Authors>
     <Company>Amine Mejaouel</Company>
     <Product>Elminal</Product>
-    <Description>An Elmish wrapper around Terminal.Gui with a typed, Feliz-style view DSL and retained native-view reconciliation. A fork of Terminal.Gui.Elminal.</Description>
+    <Description>An Elmish wrapper around Terminal.Gui with a typed, Feliz-style view DSL and retained native-view reconciliation. A fork of Terminal.Gui.Elmish.</Description>
     <Copyright>Copyright (c) 2026 Amine Mejaouel</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://amine-mejaouel.github.io/Terminal.Gui.Elminal/</PackageProjectUrl>
@@ -25,8 +25,8 @@
     <RepositoryUrl>https://github.com/amine-mejaouel/Terminal.Gui.Elminal</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>fsharp f# gui console ui tui elmish feliz terminal terminal.gui elminal</PackageTags>
-    <PackageReleaseNotes>Fork of Terminal.Gui.Elminal targeting .NET 10 and Terminal.Gui v2. See the repository release notes.</PackageReleaseNotes>
-    <Version>0.0.1</Version>
+    <PackageReleaseNotes>Fork of Terminal.Gui.Elmish targeting .NET 10 and Terminal.Gui v2. See the repository release notes.</PackageReleaseNotes>
+    <Version>0.0.2</Version>
     <TargetFramework>net10.0</TargetFramework>
     <DefineConstants>DEBUG;TRACE;</DefineConstants>
   </PropertyGroup>

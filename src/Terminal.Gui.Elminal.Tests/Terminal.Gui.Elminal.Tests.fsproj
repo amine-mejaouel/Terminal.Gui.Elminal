@@ -23,6 +23,7 @@
     <Compile Include="RenderSchedulingTests.fs" />
     <Compile Include="MenuTests.fs" />
     <Compile Include="ElmishComponentTests.fs" />
+    <Compile Include="NullablePropTests.fs" />
     <Compile Include="CodeGenTests.fs" />
     <Compile Include="PropKeyTests.fs" />
     <Compile Include="TerminalElementIdTests.fs" />
