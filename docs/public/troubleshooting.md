@@ -6,7 +6,7 @@ Start with the symptom, then check the ownership or identity rule behind it.
 
 ### A documented member is missing
 
-These guides target the current .NET 10 repository source. If the project references the older published package, newer macros and reconciler behavior will be unavailable. Use the [source setup](getting-started.md#prepare-the-source-and-application) and check the resolved assembly reference.
+These guides document the current .NET 10 / Terminal.Gui v2 API, published as `Terminal.Gui.Elminal`. If a referenced `Terminal.Gui.Elmish` package is older, newer macros and reconciler behavior are unavailable. Install [`Terminal.Gui.Elminal`](getting-started.md) and check the resolved assembly reference.
 
 ### A heterogeneous children list does not type-check
 

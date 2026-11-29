@@ -66,8 +66,8 @@ Choose runtime identifiers, self-contained deployment, trimming, or single-file 
 
 Commands should convert expected failures into messages and model states. Unexpected exceptions can still fail the process; log them outside the drawing surface or after the terminal application has stopped.
 
-## Current-source deployment
+## Distributing applications
 
-These docs target the development source. A project reference is appropriate while developing against the checkout, but a distributable application should eventually consume a newly versioned package matching this API or pin the exact source revision used to build it.
+Distributable applications should consume the [`Terminal.Gui.Elminal`](getting-started.md) NuGet package. If you need an unreleased fix, pin the exact source revision used to build it rather than tracking the default branch.
 
-Do not claim compatibility with the older published package merely because its package ID is the same; its target framework and Terminal.Gui dependency differ from this branch.
+`Terminal.Gui.Elminal` is a community fork of `Terminal.Gui.Elmish` and uses a different package ID precisely so the two cannot be confused: their target frameworks and Terminal.Gui dependencies differ.

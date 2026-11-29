@@ -5,27 +5,31 @@ This guide creates a small counter with keyboard-accessible buttons and a clean 
 ## Prerequisites
 
 - .NET SDK 10 or newer
-- Git
 - a terminal supported by Terminal.Gui
 
-The current public NuGet package predates this source API. For now, build against a checkout of the repository.
-
-## Prepare the source and application
+## Create the application
 
 From a working directory:
 
 ```bash
-git clone https://github.com/Hardt-Coded/Terminal.Gui.Elmish.git
-cd Terminal.Gui.Elmish
-dotnet tool restore
-dotnet paket restore
-dotnet build src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj
-
 dotnet new console --language F# --framework net10.0 --output MyTui
-dotnet add MyTui/MyTui.fsproj reference src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj
+dotnet add MyTui/MyTui.fsproj package Terminal.Gui.Elminal
 ```
 
-The project reference deliberately uses the current source. When a matching package is published, it can be replaced by a normal package reference.
+### Alternative: build against the repository source
+
+To use the latest unreleased source instead of the package, clone the repository and add a
+project reference:
+
+```bash
+git clone https://github.com/amine-mejaouel/Terminal.Gui.Elminal.git
+cd Terminal.Gui.Elminal
+dotnet tool restore
+dotnet paket restore
+
+cd ..
+dotnet add MyTui/MyTui.fsproj reference Terminal.Gui.Elminal/src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj
+```
 
 ## Write the application
 

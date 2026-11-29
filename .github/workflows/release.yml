@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a NuGet package and creates the GitHub release (and tag).
+# Publishes the `Terminal.Gui.Elminal` NuGet package and creates the GitHub release (and tag).
 #
 # "Pre-release" has two independent aspects:
 #   * NuGet prerelease: determined purely by the version string — any `-suffix`
@@ -11,18 +11,19 @@ name: Release
 # Two ways to trigger it — no local tagging required:
 #
 #   1. GitHub UI: Actions -> Release -> "Run workflow", pick the branch, enter the
-#      version (e.g. 3.0.0-v2-develop.2329-v1-aibox). The workflow creates the
-#      `v<version>` tag, the GitHub pre-release, and publishes the package.
+#      version (e.g. 3.0.0). The workflow creates the `v<version>` tag, the GitHub
+#      release, and publishes the package.
 #      For the button to appear the workflow must exist on the repository's default
 #      branch; the run itself can use any branch you select in the dropdown.
 #
 #   2. Pushing a `v*` tag (e.g. from an external tool/API). The tag name (minus the
 #      leading `v`) is the version.
 #
-# The package is pushed to GitHub Packages and the .nupkg is attached to the GitHub
-# release marked as a pre-release.
+# Required repository secret:
+#   * NUGET_API_KEY — a nuget.org API key scoped to push the `Terminal.Gui.Elminal` package.
 #
-# Optional: set a repository secret NUGET_API_KEY to also publish to nuget.org.
+# The package is pushed to nuget.org, mirrored to GitHub Packages, and the .nupkg is
+# attached to the GitHub release.
 
 on:
   push:
@@ -31,13 +32,13 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Package version, e.g. 3.0.0-v2-develop.2329-v1-aibox (use a -suffix for a NuGet prerelease)"
+        description: "Package version, e.g. 3.0.0 (use a -suffix for a NuGet prerelease)"
         required: true
         type: string
       prerelease:
         description: "Mark the GitHub release as a pre-release (the NuGet prerelease is set by the version suffix)"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -61,11 +62,17 @@ jobs:
 
       - name: Resolve version and tag
         id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            version="${{ inputs.version }}"
+            version="$INPUT_VERSION"
           else
             version="${GITHUB_REF_NAME#v}"
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "ERROR: '$version' is not a valid NuGet version." >&2
+            exit 1
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=v${version}" >> "$GITHUB_OUTPUT"
@@ -86,6 +93,21 @@ jobs:
           -p:Version=${{ steps.ver.outputs.version }}
           -p:GeneratePackageOnBuild=false
 
+      - name: Verify package identity
+        run: |
+          set -euo pipefail
+          nupkg=$(ls artifacts/*.nupkg | head -n1)
+          echo "Verifying $nupkg"
+          unzip -p "$nupkg" '*.nuspec' | grep -q '<id>Terminal.Gui.Elminal</id>' \
+            || { echo "ERROR: unexpected package id in $nupkg"; exit 1; }
+
+      - name: Publish to NuGet.org
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --source "https://api.nuget.org/v3/index.json"
+          --api-key "${{ env.NUGET_API_KEY }}"
+          --skip-duplicate
+
       - name: Publish to GitHub Packages
         run: >
           dotnet nuget push "artifacts/*.nupkg"
@@ -93,19 +115,12 @@ jobs:
           --api-key "${{ secrets.GITHUB_TOKEN }}"
           --skip-duplicate
 
-      - name: Publish to NuGet.org (optional)
-        if: ${{ env.NUGET_API_KEY != '' }}
-        run: >
-          dotnet nuget push "artifacts/*.nupkg"
-          --source "https://api.nuget.org/v3/index.json"
-          --api-key "${{ env.NUGET_API_KEY }}"
-          --skip-duplicate
-
       - name: Create or update GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.ver.outputs.version }}
           TAG: ${{ steps.ver.outputs.tag }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           set -euo pipefail
 
@@ -114,7 +129,7 @@ jobs:
           # (a `-suffix` is what makes the NuGet package a prerelease).
           flag=""
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            if [ "${{ inputs.prerelease }}" = "true" ]; then flag="--prerelease"; fi
+            if [ "$INPUT_PRERELEASE" = "true" ]; then flag="--prerelease"; fi
           else
             case "${VERSION}" in
               *-*) flag="--prerelease" ;;

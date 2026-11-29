@@ -1,8 +1,20 @@
-site_name: Terminal.Gui.Elmish
+site_name: Elminal
 site_description: Build Terminal.Gui applications in F# with Elmish and a typed declarative view DSL.
-repo_url: https://github.com/Hardt-Coded/Terminal.Gui.Elmish
+site_author: Amine Mejaouel
+site_url: https://amine-mejaouel.github.io/Terminal.Gui.Elminal/
+repo_url: https://github.com/amine-mejaouel/Terminal.Gui.Elminal
+repo_name: amine-mejaouel/Terminal.Gui.Elminal
+edit_uri: edit/master/docs/public/
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - toc:
+      permalink: true
 theme:
   name: material
+  language: en
+  logo: img/logo.png
+  favicon: img/logo.png
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

@@ -1,3 +1,11 @@
+#### 3.0.0
+* First public release as **Elminal** (`Terminal.Gui.Elminal` on NuGet), a community fork of
+  `Terminal.Gui.Elmish` by Daniel Hardt, published on NuGet under a new package ID.
+* Targets .NET 10 and Terminal.Gui 2.4.17.
+* Typed, Feliz-style view DSL with retained native-view reconciliation.
+* Declarative collections, Elmish components with intents, and application-wide shortcuts.
+* Public application handbook published at https://amine-mejaouel.github.io/Terminal.Gui.Elminal/.
+
 #### 0.1.0 - Samstag, 27. April 2019
 * Initial release
 
