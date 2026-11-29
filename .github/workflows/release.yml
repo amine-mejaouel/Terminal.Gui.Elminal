@@ -19,8 +19,14 @@ name: Release
 #   2. Pushing a `v*` tag (e.g. from an external tool/API). The tag name (minus the
 #      leading `v`) is the version.
 #
-# Required repository secret:
-#   * NUGET_API_KEY — a nuget.org API key scoped to push the `Terminal.Gui.Elminal` package.
+# Required repository variable:
+#   * NUGET_USER — your nuget.org username (profile name, not your email).
+#
+# Authentication uses NuGet.org Trusted Publishing (GitHub OIDC): the `NuGet/login`
+# action exchanges a GitHub-issued OIDC token for a short-lived NuGet API key, so no
+# long-lived API key secret is stored. Create the trusted publishing policy under
+# nuget.org -> Trusted Publishing with Repository Owner `amine-mejaouel`,
+# Repository `Terminal.Gui.Elminal`, and Workflow File `release.yml`.
 #
 # The package is pushed to nuget.org, mirrored to GitHub Packages, and the .nupkg is
 # attached to the GitHub release.
@@ -44,12 +50,11 @@ on:
 permissions:
   contents: write # create the tag + GitHub release
   packages: write # publish to GitHub Packages
+  id-token: write # request the GitHub OIDC token for Trusted Publishing
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
 
     steps:
       - name: Checkout
@@ -101,11 +106,17 @@ jobs:
           unzip -p "$nupkg" '*.nuspec' | grep -q '<id>Terminal.Gui.Elminal</id>' \
             || { echo "ERROR: unexpected package id in $nupkg"; exit 1; }
 
+      - name: NuGet login (OIDC -> short-lived API key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
       - name: Publish to NuGet.org
         run: >
           dotnet nuget push "artifacts/*.nupkg"
           --source "https://api.nuget.org/v3/index.json"
-          --api-key "${{ env.NUGET_API_KEY }}"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --skip-duplicate
 
       - name: Publish to GitHub Packages

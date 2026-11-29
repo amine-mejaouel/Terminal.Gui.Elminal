@@ -57,6 +57,9 @@ git push origin v3.0.0
 
 ## Manual fallback (offline)
 
+The workflow uses Trusted Publishing (OIDC), which is CI-only. For a manual push, create a
+normal nuget.org API key scoped to `Terminal.Gui.Elminal` and use it directly:
+
 ```bash
 rm -rf artifacts
 dotnet pack src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj -c Release -o artifacts
@@ -99,9 +102,13 @@ dotnet add package Terminal.Gui.Elminal --version 3.0.0
 ## Repository settings
 
 - **Actions → General → Workflow permissions** must allow the token used by the workflow to
-  create releases and publish packages. The workflow requests `contents: write` and
-  `packages: write`.
-- Add the repository secret **`NUGET_API_KEY`** (a nuget.org key scoped to `Terminal.Gui.Elminal`).
+  create releases and publish packages. The workflow requests `contents: write`,
+  `packages: write`, and `id-token: write` (the last is required for OIDC).
+- Configure **Trusted Publishing** on nuget.org
+  (username → **Trusted Publishing** → add a policy):
+  Repository Owner `amine-mejaouel`, Repository `Terminal.Gui.Elminal`, Workflow File
+  `release.yml`, environment empty. Add repository variable **`NUGET_USER`** set to your
+  nuget.org username. No long-lived API key secret is stored.
 - **Settings → Pages → Source** must be **GitHub Actions**. The docs workflow enables this
   automatically on its first run.
 
