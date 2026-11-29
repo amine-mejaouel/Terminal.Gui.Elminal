@@ -37,7 +37,7 @@ p.Accepting(fun _ ->
   dispatch (Delete model.SelectedId |> TerminalMsg.ofMsg))
 ```
 
-It is safe for this to be a fresh F# closure on every view call. A retained control keeps one native subscription while Terminal.Gui.Elmish replaces the Elmish callback behind it. Removing the event property removes the native subscription.
+It is safe for this to be a fresh F# closure on every view call. A retained control keeps one native subscription while Terminal.Gui.Elminal replaces the Elmish callback behind it. Removing the event property removes the native subscription.
 
 Do not cache handlers merely to preserve delegate identity.
 

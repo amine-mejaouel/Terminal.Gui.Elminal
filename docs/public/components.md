@@ -9,7 +9,7 @@ Components receive `ComponentProps`, which also carry their identity among sibli
 ```fsharp
 module CounterPanel
 
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type private Model = { Count: int }
 type private Msg = Increment

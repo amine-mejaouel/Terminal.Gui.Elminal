@@ -4,7 +4,7 @@ module TodoApp.Program
 
 open Terminal.Gui.Configuration
 open Terminal.Gui.Drawing
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 open Terminal.Gui.Input
 open Terminal.Gui.ViewBase
 open Terminal.Gui.Views

@@ -20,16 +20,16 @@ jobs:
         uses: ./.github/actions/initial-setup
 
       - name: Build main library
-        run: dotnet build src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj --no-restore
+        run: dotnet build src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj --no-restore
 
       - name: Build tests
-        run: dotnet build src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj --no-restore
+        run: dotnet build src/Terminal.Gui.Elminal.Tests/Terminal.Gui.Elminal.Tests.fsproj --no-restore
 
       - name: Build benchmarks
-        run: dotnet build benchmarks/Terminal.Gui.Elmish.Benchmarks/Terminal.Gui.Elmish.Benchmarks.fsproj -c Release --no-restore
+        run: dotnet build benchmarks/Terminal.Gui.Elminal.Benchmarks/Terminal.Gui.Elminal.Benchmarks.fsproj -c Release --no-restore
 
       - name: Run tests
-        run: dotnet test --project src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj --no-build
+        run: dotnet test --project src/Terminal.Gui.Elminal.Tests/Terminal.Gui.Elminal.Tests.fsproj --no-build
         
       - name: Fantomas check
         run: ./fantomas-check.sh

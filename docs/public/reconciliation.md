@@ -1,6 +1,6 @@
 # Reconciliation and keys
 
-Terminal.Gui.Elmish creates a fresh desired tree whenever Elmish publishes a model, then reconciles that description with the tree already mounted in Terminal.Gui.
+Terminal.Gui.Elminal creates a fresh desired tree whenever Elmish publishes a model, then reconciles that description with the tree already mounted in Terminal.Gui.
 
 Understanding identity is the key to preserving focus, selection, scroll position, event subscriptions, and component-local state.
 

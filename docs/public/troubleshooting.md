@@ -86,7 +86,7 @@ Set `p.BindKeyToApplication true`, ensure the shortcut is mounted, and check tha
 
 ### An action fires twice or uses stale model state
 
-Declare the event once in the current builder. Do not manually subscribe to the native view in addition to the props event. Terminal.Gui.Elmish keeps one native proxy and updates its current Elmish callback.
+Declare the event once in the current builder. Do not manually subscribe to the native view in addition to the props event. Terminal.Gui.Elminal keeps one native proxy and updates its current Elmish callback.
 
 ## Native interop
 

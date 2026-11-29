@@ -28,7 +28,7 @@ dotnet tool restore
 dotnet paket restore
 
 cd ..
-dotnet add MyTui/MyTui.fsproj reference Terminal.Gui.Elminal/src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj
+dotnet add MyTui/MyTui.fsproj reference Terminal.Gui.Elminal/src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj
 ```
 
 ## Write the application
@@ -36,7 +36,7 @@ dotnet add MyTui/MyTui.fsproj reference Terminal.Gui.Elminal/src/Terminal.Gui.El
 Replace `MyTui/Program.fs` with:
 
 ```fsharp
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type Model = { Count: int }
 
@@ -109,7 +109,7 @@ When **Increment** is accepted:
 2. `update` returns a new model with a larger count;
 3. Elmish calls `view` with that model;
 4. `view` describes a label containing the new text;
-5. Terminal.Gui.Elmish patches the existing native label instead of replacing the complete application.
+5. Terminal.Gui.Elminal patches the existing native label instead of replacing the complete application.
 
 The `view` values are descriptions, not native controls. Recreate them freely from the model on every call.
 

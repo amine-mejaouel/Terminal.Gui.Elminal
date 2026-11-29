@@ -49,7 +49,7 @@ Common starting points include:
 | Choices | `CheckBox`, `OptionSelector`, `ListView`, `DropDownList` |
 | Feedback | `ProgressBar`, `SpinnerView` |
 
-The generated DSL intentionally follows upstream Terminal.Gui naming. Use Terminal.Gui documentation and tests to understand a native property or event, then use the same member through the corresponding props builder. Terminal.Gui.Elmish documentation focuses on declarative ownership, identity, and Elmish integration rather than duplicating the complete upstream control reference.
+The generated DSL intentionally follows upstream Terminal.Gui naming. Use Terminal.Gui documentation and tests to understand a native property or event, then use the same member through the corresponding props builder. Terminal.Gui.Elminal documentation focuses on declarative ownership, identity, and Elmish integration rather than duplicating the complete upstream control reference.
 
 ## Children and F# type inference
 

@@ -1,6 +1,6 @@
 # Declarative collection controls
 
-`ListView` and `DropDownList` can receive immutable Elmish data through the `Items` macro. The application describes the current items on every render; Terminal.Gui.Elmish retains and updates the mutable native data source for the lifetime of the mounted control.
+`ListView` and `DropDownList` can receive immutable Elmish data through the `Items` macro. The application describes the current items on every render; Terminal.Gui.Elminal retains and updates the mutable native data source for the lifetime of the mounted control.
 
 If selection is application state, first read [State and events](state-and-events.md#selection-should-use-domain-identity). If rows are separate native child views rather than data-source entries, use [keyed reconciliation](reconciliation.md#keyed-children-use-domain-identity) instead.
 
@@ -80,7 +80,7 @@ View.ListView(fun (p: ListViewProps) ->
   p.Source customSource)
 ```
 
-Do not declare `p.Source` and `m.Items` on the same control. They are alternative owners of the native source, and Terminal.Gui.Elmish rejects the combination before mutating the mounted tree.
+Do not declare `p.Source` and `m.Items` on the same control. They are alternative owners of the native source, and Terminal.Gui.Elminal rejects the combination before mutating the mounted tree.
 
 ## Choosing between keyed children and Items
 

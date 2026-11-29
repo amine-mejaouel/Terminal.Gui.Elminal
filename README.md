@@ -17,7 +17,7 @@ dotnet add package Terminal.Gui.Elminal
 ## Hello, Elminal
 
 ```fsharp
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type Model = { Count: int }
 
@@ -66,8 +66,8 @@ reconciliation, collections, components, and troubleshooting — is published at
 ```bash
 dotnet tool restore
 dotnet paket restore
-dotnet build Terminal.Gui.Elmish.sln
-dotnet test --project src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj
+dotnet build Terminal.Gui.Elminal.sln
+dotnet test --project src/Terminal.Gui.Elminal.Tests/Terminal.Gui.Elminal.Tests.fsproj
 ```
 
 ## Examples

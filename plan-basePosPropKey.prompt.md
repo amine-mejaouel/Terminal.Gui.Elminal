@@ -4,7 +4,7 @@ Introduce `IBasePosPropKey` (inherits only `IPropKey`) as a marker base for all 
 
 ## F# Type Ordering Constraints
 
-All new types must respect F#'s top-down dependency rule within [Types.fs](src/Terminal.Gui.Elmish/Types.fs). The current interface order inside `module internal PropKey` (starting line 33) is:
+All new types must respect F#'s top-down dependency rule within [Types.fs](src/Terminal.Gui.Elminal/Types.fs). The current interface order inside `module internal PropKey` (starting line 33) is:
 
 ```
 IPropKey → IPropKey<'a> → ISimplePropKey<'a> → IViewPropKey<'a> → ISingleElementPropKey → ISingleElementPropKey<'a> → IMultiElementPropKey<'a> → IDelayedPosKey → IEventPropKey<'a>
@@ -22,7 +22,7 @@ Similarly, the private `PosPropKey<'a>` implementation must appear **after** `IP
 
 ### 1. Define `IBasePosPropKey` in Types.fs
 
-In [Types.fs](src/Terminal.Gui.Elmish/Types.fs), **before** the existing `IDelayedPosKey` definition (line 63), after `IMultiElementPropKey<'a>` (line 61), add:
+In [Types.fs](src/Terminal.Gui.Elminal/Types.fs), **before** the existing `IDelayedPosKey` definition (line 63), after `IMultiElementPropKey<'a>` (line 61), add:
 
 ```fsharp
   type IBasePosPropKey =
@@ -98,7 +98,7 @@ In the `PropKey.Create` type (~line 248), add alongside the other factory method
 
 ### 6. Update generated `PKey.gen.fs`
 
-In [PKey.gen.fs](src/Terminal.Gui.Elmish/PKey.gen.fs) (lines 61, 63), change:
+In [PKey.gen.fs](src/Terminal.Gui.Elminal/PKey.gen.fs) (lines 61, 63), change:
 
 ```fsharp
 // Before:
@@ -112,7 +112,7 @@ member val Y: IPosPropKey<Pos> = PropKey.Create.pos "View.Y"
 
 ### 7. Update the PKey generator
 
-In [generator/.../PKey.gen.fs](src/generator/Terminal.Gui.Elmish.Generator/PKey.gen.fs) (line 30), change the `if prop.PKey = "X" || prop.PKey = "Y"` branch:
+In [generator/.../PKey.gen.fs](src/generator/Terminal.Gui.Elminal.Generator/PKey.gen.fs) (line 30), change the `if prop.PKey = "X" || prop.PKey = "Y"` branch:
 
 ```fsharp
 // Before:

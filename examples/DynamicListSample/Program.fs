@@ -1,4 +1,4 @@
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 open Terminal.Gui.ViewBase
 
 type WorkItem =

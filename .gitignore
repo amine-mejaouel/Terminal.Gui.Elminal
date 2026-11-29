@@ -1,4 +1,4 @@
-## Terminal.Gui.Elmish - .gitignore
+## Terminal.Gui.Elminal - .gitignore
 
 # Build results
 [Dd]ebug/
@@ -48,7 +48,7 @@ _ReSharper*/
 .vscode/
 
 # IDE - JetBrains Rider
-.idea/.idea.Terminal.Gui.Elmish/.idea
+.idea/.idea.Terminal.Gui.Elminal/.idea
 
 # Publish artifacts
 publish/

@@ -38,6 +38,6 @@ View.ListView(fun (p: ListViewProps) (m: ListViewMacros) ->
       visibleTodos[args.NewValue.Value].Id |> Select |> dispatch))
 ```
 
-`Todo.Id` is the row identity, while `todoLabel` can change whenever a task is completed or edited. The view does not create or cache an `ObservableCollection`, `ListWrapper`, or `IListDataSource`. Terminal.Gui.Elmish retains that mutable adapter with the mounted `ListView`, updates it by key, and suppresses only the synthetic selection events caused by synchronization. Arrow keys and mouse selection continue to dispatch normal `ValueChanged` messages.
+`Todo.Id` is the row identity, while `todoLabel` can change whenever a task is completed or edited. The view does not create or cache an `ObservableCollection`, `ListWrapper`, or `IListDataSource`. Terminal.Gui.Elminal retains that mutable adapter with the mounted `ListView`, updates it by key, and suppresses only the synthetic selection events caused by synchronization. Arrow keys and mouse selection continue to dispatch normal `ValueChanged` messages.
 
 See the [declarative collection controls guide](../../docs/public/collections.md) for the API, ownership rules, raw `p.Source` compatibility, and `DropDownList` usage.

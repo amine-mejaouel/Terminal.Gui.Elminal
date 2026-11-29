@@ -412,7 +412,7 @@ Names can be shortened after the architecture settles, but responsibilities shou
 
 ### Project file
 
-Update `Terminal.Gui.Elmish.fsproj` in dependency order. The expected high-level order is:
+Update `Terminal.Gui.Elminal.fsproj` in dependency order. The expected high-level order is:
 
 1. generated view/property identity types;
 2. base virtual-tree types;

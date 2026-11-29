@@ -11,11 +11,11 @@ Releases are produced by [`.github/workflows/release.yml`](../.github/workflows/
 | Field | Value |
 |---|---|
 | Package ID | `Terminal.Gui.Elminal` |
-| Assembly / namespace | `Terminal.Gui.Elmish` (kept for API compatibility) |
+| Assembly / namespace | `Terminal.Gui.Elminal` (kept for API compatibility) |
 | License | MIT |
 
 The package ID is declared once in
-`src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj` (`<PackageId>`). The release workflow
+`src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj` (`<PackageId>`). The release workflow
 verifies the produced `.nuspec` contains `<id>Terminal.Gui.Elminal</id>` before publishing.
 
 ## What "pre-release" means here
@@ -62,7 +62,7 @@ normal nuget.org API key scoped to `Terminal.Gui.Elminal` and use it directly:
 
 ```bash
 rm -rf artifacts
-dotnet pack src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj -c Release -o artifacts
+dotnet pack src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj -c Release -o artifacts
 
 dotnet nuget push "artifacts/*.nupkg" \
   --source "https://api.nuget.org/v3/index.json" \
@@ -114,9 +114,9 @@ dotnet add package Terminal.Gui.Elminal --version 3.0.0
 
 ## Release checklist
 
-- [ ] `dotnet build Terminal.Gui.Elmish.sln` is green and the tests pass.
+- [ ] `dotnet build Terminal.Gui.Elminal.sln` is green and the tests pass.
 - [ ] `PackageProjectUrl` / `RepositoryUrl` in
-      `src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj` point at
+      `src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj` point at
       `https://github.com/amine-mejaouel/Terminal.Gui.Elminal`.
 - [ ] Version is valid and does not collide with an existing tag.
 - [ ] `RELEASE_NOTES.md` updated for the release.

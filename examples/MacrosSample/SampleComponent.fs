@@ -1,7 +1,7 @@
 module SampleComponent
 
 open System
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type private Msg = | ChangeText
 

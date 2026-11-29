@@ -5,7 +5,7 @@ These patterns are small enough to copy but preserve the ownership and identity 
 The snippets use these common imports:
 
 ```fsharp
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 open Terminal.Gui.Input
 open Terminal.Gui.ViewBase
 ```

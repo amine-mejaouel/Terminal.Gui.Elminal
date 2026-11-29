@@ -25,7 +25,7 @@ dotnet add package Terminal.Gui.Elminal
 ## A first view
 
 ```fsharp
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 View.Button(fun p ->
   p.Text $"Count: {model.Count}"

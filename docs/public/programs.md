@@ -1,6 +1,6 @@
 # Elmish programs and application lifecycle
 
-Terminal.Gui.Elmish supports the two standard Elmish shapes: a simple program for synchronous state transitions and a full program for commands.
+Terminal.Gui.Elminal supports the two standard Elmish shapes: a simple program for synchronous state transitions and a full program for commands.
 
 ## Choose the program shape
 
@@ -24,7 +24,7 @@ let send dispatch msg =
 
 ```fsharp
 open Elmish
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type Model =
   { IsSaving: bool
@@ -73,7 +73,7 @@ ElmishTerminal.mkProgram init update view
 |> ElmishTerminal.runTerminal
 ```
 
-`subscriptions` has the application-level shape `Model -> Sub<Msg>`. Terminal.Gui.Elmish maps emitted messages through `TerminalMsg.ofMsg`, so subscription implementations remain expressed in terms of your `Msg` type.
+`subscriptions` has the application-level shape `Model -> Sub<Msg>`. Terminal.Gui.Elminal maps emitted messages through `TerminalMsg.ofMsg`, so subscription implementations remain expressed in terms of your `Msg` type.
 
 Give subscriptions stable Elmish subscription IDs and release their resources through the normal subscription disposal contract. Model-dependent subscriptions may be restarted when their identity changes.
 

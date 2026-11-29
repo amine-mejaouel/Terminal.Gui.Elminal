@@ -5,7 +5,7 @@ Target baseline: Terminal.Gui 2.4.17, .NET 10, Elmish 5.0.2
 
 ## Summary
 
-Terminal.Gui.Elmish should be fast enough for ordinary application-style TUIs, but the current renderer has several identifiable hot paths that will scale poorly for large trees, wide sibling lists, rapid update bursts, and animation-heavy workloads.
+Terminal.Gui.Elminal should be fast enough for ordinary application-style TUIs, but the current renderer has several identifiable hot paths that will scale poorly for large trees, wide sibling lists, rapid update bursts, and animation-heavy workloads.
 
 The two highest-priority weaknesses are:
 
@@ -27,11 +27,11 @@ Most improvements can remain internal and preserve the existing Elmish DSL. The 
 
 ## Generated property dispatch
 
-`Props.diff` correctly creates a delta containing only added or changed ordinary properties and events. It allocates that delta lazily, so an unchanged node does not create a changed-property snapshot. See [`Types.fs`](../../src/Terminal.Gui.Elmish/Types.fs#L407).
+`Props.diff` correctly creates a delta containing only added or changed ordinary properties and events. It allocates that delta lazily, so an unchanged node does not create a changed-property snapshot. See [`Types.fs`](../../src/Terminal.Gui.Elminal/Types.fs#L407).
 
 The generated native-property applicator does not consume the delta directly. `ViewPropHandler.applyNativeProps` probes every possible base `View` property and event with `Props.tryFind` or `Props.exists`, after which the derived handler probes its own property set. The current base handler contains approximately 100 such probes. Changing one `Button.Text` value therefore performs all base probes plus the button-specific probes.
 
-The source of this behavior is [`generators/PropsHandler.gen.fs`](../../src/Terminal.Gui.Elmish.Generator/generators/PropsHandler.gen.fs#L27). Generated output such as `PropsHandler.gen.fs` must not be edited directly.
+The source of this behavior is [`generators/PropsHandler.gen.fs`](../../src/Terminal.Gui.Elminal.Generator/generators/PropsHandler.gen.fs#L27). Generated output such as `PropsHandler.gen.fs` must not be edited directly.
 
 ### Recommended change
 
@@ -61,9 +61,9 @@ The generated dispatcher must preserve deterministic application order. Base pro
 
 ## Child reconciliation and reorder analysis
 
-Every parent containing children enters `reconcileChildren`. The method materializes old and new arrays, matches identities, recursively reconciles retained children, constructs a result array and `ResizeArray`, and then calls `reorderChildren`. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elmish/VirtualTree.fs#L416).
+Every parent containing children enters `reconcileChildren`. The method materializes old and new arrays, matches identities, recursively reconciles retained children, constructs a result array and `ResizeArray`, and then calls `reorderChildren`. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elminal/VirtualTree.fs#L416).
 
-`reorderChildren` calls `indexOfView` for every attached desired child. Each `indexOfView` call scans `parent.SubViews`. Even when the order is unchanged, a parent with `k` children can therefore perform quadratic work. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elmish/VirtualTree.fs#L231) and the repeated calls in [`reorderChildren`](../../src/Terminal.Gui.Elmish/VirtualTree.fs#L264).
+`reorderChildren` calls `indexOfView` for every attached desired child. Each `indexOfView` call scans `parent.SubViews`. Even when the order is unchanged, a parent with `k` children can therefore perform quadratic work. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elminal/VirtualTree.fs#L231) and the repeated calls in [`reorderChildren`](../../src/Terminal.Gui.Elminal/VirtualTree.fs#L264).
 
 The longest-increasing-subsequence calculation is not the primary problem: it is `O(k log k)` and minimizes logical moves. The repeated native-view searches surrounding it are the expensive common path.
 
@@ -85,7 +85,7 @@ Additional fast paths should cover unchanged prefix and suffix ranges, append-on
 
 ## Complete-tree work on every commit
 
-Before mutation, `validateSpecTree` walks the complete desired tree to reject mixed and duplicate sibling keys. Reconciliation then recursively visits every compatible descendant and compares its properties and children, even when a complete subtree is static. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elmish/VirtualTree.fs#L481).
+Before mutation, `validateSpecTree` walks the complete desired tree to reject mixed and duplicate sibling keys. Reconciliation then recursively visits every compatible descendant and compares its properties and children, even when a complete subtree is static. See [`VirtualTree.fs`](../../src/Terminal.Gui.Elminal/VirtualTree.fs#L481).
 
 This guarantees correctness but makes committed update cost proportional to total tree size unless Elmish component boundaries isolate the changing section.
 
@@ -108,9 +108,9 @@ Recursive validation and reconciliation should eventually use an explicit work s
 
 ## Coalescing after specification construction
 
-The render coordinator uses a bounded capacity-one channel with `DropOldest`, correctly preventing obsolete pending commits from forming an unbounded queue. See [`ElmishTerminal.fs`](../../src/Terminal.Gui.Elmish/ElmishTerminal.fs#L59).
+The render coordinator uses a bounded capacity-one channel with `DropOldest`, correctly preventing obsolete pending commits from forming an unbounded queue. See [`ElmishTerminal.fs`](../../src/Terminal.Gui.Elminal/ElmishTerminal.fs#L59).
 
-However, `setState` invokes the user's complete `view` function before it submits the resulting specification to the coordinator. See [`ElmishTerminal.fs`](../../src/Terminal.Gui.Elmish/ElmishTerminal.fs#L314). Ten rapid model updates may therefore allocate ten complete specification trees even if the scheduler reconciles only the last one.
+However, `setState` invokes the user's complete `view` function before it submits the resulting specification to the coordinator. See [`ElmishTerminal.fs`](../../src/Terminal.Gui.Elminal/ElmishTerminal.fs#L314). Ten rapid model updates may therefore allocate ten complete specification trees even if the scheduler reconciles only the last one.
 
 ### Recommended change
 
@@ -129,7 +129,7 @@ Because this changes timing and exception behavior, it should follow the lower-r
 
 A normal declarative view allocates a generated props builder, a `Props` object, dictionary storage, boxed property values, a specification object, and commonly lists and callbacks. Reconciliation adds arrays, dictionaries, hash sets, options, and result collections for many parents.
 
-The existing short-run microbenchmarks report approximately 8–14 KB allocated for two renders of a tree containing only a `Runnable` and one `Button`. These results are regression indicators rather than end-to-end measurements, but they show that allocation is material even for a tiny tree. See [`benchmarks/Terminal.Gui.Elmish.Benchmarks/README.md`](../../benchmarks/Terminal.Gui.Elmish.Benchmarks/README.md#L13).
+The existing short-run microbenchmarks report approximately 8–14 KB allocated for two renders of a tree containing only a `Runnable` and one `Button`. These results are regression indicators rather than end-to-end measurements, but they show that allocation is material even for a tiny tree. See [`benchmarks/Terminal.Gui.Elminal.Benchmarks/README.md`](../../benchmarks/Terminal.Gui.Elminal.Benchmarks/README.md#L13).
 
 ### Recommended changes
 
@@ -169,7 +169,7 @@ or:
 void ApplySubViewOrder(IReadOnlyList<View> order);
 ```
 
-The operation should preserve view identity, focus, and superview ownership; update internal order once; and request layout and drawing once. Without that support, Terminal.Gui.Elmish can optimize unchanged, append, remove, and small-move cases, but worst-case physical shuffle performance remains constrained by the native API.
+The operation should preserve view identity, focus, and superview ownership; update internal order once; and request layout and drawing once. Without that support, Terminal.Gui.Elminal can optimize unchanged, append, remove, and small-move cases, but worst-case physical shuffle performance remains constrained by the native API.
 
 ## Property equality and position callbacks
 
@@ -181,13 +181,13 @@ Equality should become generated metadata where a property needs domain-specific
 
 ## Release tracing
 
-The main library project currently defines `DEBUG;TRACE` unconditionally. See [`Terminal.Gui.Elmish.fsproj`](../../src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj#L31). This includes interpolated trace messages and element-path construction during initialization in [`TerminalElement.Base.fs`](../../src/Terminal.Gui.Elmish/TerminalElement.Base.fs#L185).
+The main library project currently defines `DEBUG;TRACE` unconditionally. See [`Terminal.Gui.Elminal.fsproj`](../../src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj#L31). This includes interpolated trace messages and element-path construction during initialization in [`TerminalElement.Base.fs`](../../src/Terminal.Gui.Elminal/TerminalElement.Base.fs#L185).
 
 This does not affect every retained update, but it adds avoidable work during initial mount and makes Release behavior surprising. Remove the unconditional constants and allow the SDK's configuration-specific defaults, or add the tracing constants only in the Debug property group.
 
 ## Benchmark coverage and remaining gaps
 
-The [`Terminal.Gui.Elmish.Benchmarks`](../../benchmarks/Terminal.Gui.Elmish.Benchmarks/README.md) BenchmarkDotNet suite now separates declarative specification construction, retained-tree reconciliation, structural mutations, property dispatch, view-valued slots, disposal, and render-request coalescing.
+The [`Terminal.Gui.Elminal.Benchmarks`](../../benchmarks/Terminal.Gui.Elminal.Benchmarks/README.md) BenchmarkDotNet suite now separates declarative specification construction, retained-tree reconciliation, structural mutations, property dispatch, view-valued slots, disposal, and render-request coalescing.
 
 Parameterized coverage includes:
 

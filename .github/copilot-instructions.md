@@ -1,7 +1,7 @@
-# Copilot Coding Agent Instructions for Terminal.Gui.Elmish
+# Copilot Coding Agent Instructions for Terminal.Gui.Elminal
 
 ## Repository Overview
-Terminal.Gui.Elmish is an **F# Elmish wrapper** around Miguel de Icaza's [Terminal.Gui](https://github.com/gui-cs/Terminal.Gui) library. It provides a DSL for building terminal UI applications using the Elm architecture pattern.
+Terminal.Gui.Elminal is an **F# Elmish wrapper** around Miguel de Icaza's [Terminal.Gui](https://github.com/gui-cs/Terminal.Gui) library. It provides a DSL for building terminal UI applications using the Elm architecture pattern.
 
 **Key technologies:**
 - Language: F#
@@ -30,21 +30,21 @@ This restores packages defined in `paket.dependencies` and `paket.lock`.
 
 ### Step 3: Build the Solution
 ```bash
-dotnet build Terminal.Gui.Elmish.sln
+dotnet build Terminal.Gui.Elminal.sln
 ```
 
 Or build individual projects:
 ```bash
 # Main library only
-dotnet build src/Terminal.Gui.Elmish/Terminal.Gui.Elmish.fsproj
+dotnet build src/Terminal.Gui.Elminal/Terminal.Gui.Elminal.fsproj
 
 # Tests
-dotnet build src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj
+dotnet build src/Terminal.Gui.Elminal.Tests/Terminal.Gui.Elminal.Tests.fsproj
 ```
 
 ### Step 4: Run Tests
 ```bash
-dotnet test src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj
+dotnet test src/Terminal.Gui.Elminal.Tests/Terminal.Gui.Elminal.Tests.fsproj
 ```
 
 ## Paket considerations
@@ -55,9 +55,9 @@ dotnet test src/Terminal.Gui.Elmish.Tests/Terminal.Gui.Elmish.Tests.fsproj
 ## Project Structure
 
 ```
-Terminal.Gui.Elmish/
+Terminal.Gui.Elminal/
 ├── src/
-│   ├── Terminal.Gui.Elmish/          # Main library
+│   ├── Terminal.Gui.Elminal/          # Main library
 │   │   ├── Task.fs                   # Async task helpers
 │   │   ├── Types.fs                  # Core types (ITerminalElement, Props, etc.)
 │   │   ├── Differ.fs                 # Diffing mechanism for updates
@@ -72,12 +72,12 @@ Terminal.Gui.Elmish/
 │   │   ├── Props.gen.fs              # Generated property builders
 │   │   ├── Macros.fs                 # Macros API helpers
 │   │   ├── View.gen.fs               # Generated view builders
-│   │   └── Terminal.Gui.Elmish.fsproj
-│   ├── Terminal.Gui.Elmish.Base/     # Base abstractions (build output only)
-│   ├── Terminal.Gui.Elmish.Gen/      # Generated code output (build output only)
-│   ├── Terminal.Gui.Elmish.Tests/    # NUnit tests
+│   │   └── Terminal.Gui.Elminal.fsproj
+│   ├── Terminal.Gui.Elminal.Base/     # Base abstractions (build output only)
+│   ├── Terminal.Gui.Elminal.Gen/      # Generated code output (build output only)
+│   ├── Terminal.Gui.Elminal.Tests/    # NUnit tests
 │   └── generator/
-│       └── Terminal.Gui.Elmish.Generator/  # Code generator (runs at build time)
+│       └── Terminal.Gui.Elminal.Generator/  # Code generator (runs at build time)
 ├── examples/
 │   ├── Elmish.Console.Elements/      # Comprehensive example
 │   ├── PropertiesSample/             # Properties API example
@@ -88,7 +88,7 @@ Terminal.Gui.Elmish/
 ├── Directory.Build.props             # Shared MSBuild properties
 ├── paket.dependencies               # Package dependencies
 ├── paket.lock                       # Locked versions
-└── Terminal.Gui.Elmish.sln          # Solution file
+└── Terminal.Gui.Elminal.sln          # Solution file
 ```
 
 ## Key Configuration Files
@@ -101,7 +101,7 @@ Terminal.Gui.Elmish/
 | `paket.lock` | Locked package versions |
 | `*/paket.references` | Per-project package references |
 | `.paket/Paket.Restore.targets` | MSBuild integration for Paket |
-| `Terminal.Gui.Elmish.sln` | Visual Studio solution |
+| `Terminal.Gui.Elminal.sln` | Visual Studio solution |
 
 ## Important F# Conventions
 
@@ -111,10 +111,10 @@ Terminal.Gui.Elmish/
 
 ## Code Generation
 
-The main library uses a **build-time code generation** step. An MSBuild target (`BeforeTargets="CoreCompile"`) in `Terminal.Gui.Elmish.fsproj` runs the generator project:
+The main library uses a **build-time code generation** step. An MSBuild target (`BeforeTargets="CoreCompile"`) in `Terminal.Gui.Elminal.fsproj` runs the generator project:
 
 ```bash
-dotnet run --project src/generator/Terminal.Gui.Elmish.Generator/Terminal.Gui.Elmish.Generator.fsproj
+dotnet run --project src/generator/Terminal.Gui.Elminal.Generator/Terminal.Gui.Elminal.Generator.fsproj
 ```
 
 This produces the `*.gen.fs` files (`Types.gen.fs`, `PKey.gen.fs`, `TerminalElement.Elements.gen.fs`, `Props.gen.fs`, `View.gen.fs`). These generated files **should not be hand-edited**; modify the generator instead. The generation runs automatically as part of `dotnet build`.
@@ -122,14 +122,14 @@ This produces the `*.gen.fs` files (`Types.gen.fs`, `PKey.gen.fs`, `TerminalElem
 ## Test Runner
 
 Tests use the **Microsoft.Testing.Platform** runner (NUnit's native integration), configured via:
-- `EnableNUnitRunner` property in `Terminal.Gui.Elmish.Tests.fsproj`
+- `EnableNUnitRunner` property in `Terminal.Gui.Elminal.Tests.fsproj`
 - `"runner": "Microsoft.Testing.Platform"` in `global.json`
 
 The test project references `Microsoft.Testing.Platform`, `NUnit`, and `NUnit3TestAdapter` via its `paket.references` (in the `test` Paket group).
 
 ## Example Application Pattern
 ```fsharp
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 let init () = initialModel, Cmd.none
 let update msg model = updatedModel, Cmd.none

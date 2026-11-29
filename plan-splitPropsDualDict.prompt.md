@@ -6,13 +6,13 @@ Replace the single `dict` in the `Props` type with two separate dictionaries —
 
 ## F# Type Ordering Constraints
 
-`Props` (line 347 of [Types.fs](src/Terminal.Gui.Elmish/Types.fs)) is defined after `IPosBasePropKey<'a>` (line 63) in the file, so it can reference `IPosBasePropKey<_>` for the routing check. The `Props` module (line 358) follows `Props` and can also reference `IPosBasePropKey<_>`. No file-order issues.
+`Props` (line 347 of [Types.fs](src/Terminal.Gui.Elminal/Types.fs)) is defined after `IPosBasePropKey<'a>` (line 63) in the file, so it can reference `IPosBasePropKey<_>` for the routing check. The `Props` module (line 358) follows `Props` and can also reference `IPosBasePropKey<_>`. No file-order issues.
 
 ## Steps
 
 ### 1. Replace `dict` with `posPropsDict` and `nonPosPropsDict` in `Props` class
 
-In [Types.fs](src/Terminal.Gui.Elmish/Types.fs) (lines 347–355), replace:
+In [Types.fs](src/Terminal.Gui.Elminal/Types.fs) (lines 347–355), replace:
 
 ```fsharp
 member val dict = Dictionary<IPropKey, _>() with get
@@ -41,7 +41,7 @@ Update the instance methods to route to the correct dictionary:
 
 ### 2. Update `Props` module functions to operate on `nonPosPropsDict`
 
-In [Types.fs](src/Terminal.Gui.Elmish/Types.fs) (lines 358–414), update all `Props` module functions to use `nonPosPropsDict` instead of `dict`. These functions are only used in the compare/diff/SetProps/RemoveProps flow which should never touch pos keys:
+In [Types.fs](src/Terminal.Gui.Elminal/Types.fs) (lines 358–414), update all `Props` module functions to use `nonPosPropsDict` instead of `dict`. These functions are only used in the compare/diff/SetProps/RemoveProps flow which should never touch pos keys:
 
 - `partition`: iterate `props.nonPosPropsDict`, add to `first.nonPosPropsDict` / `second.nonPosPropsDict` via `addNonTyped`.
 - `filter`: iterate `props.nonPosPropsDict`.
@@ -57,7 +57,7 @@ In [Types.fs](src/Terminal.Gui.Elmish/Types.fs) (lines 358–414), update all `P
 
 ### 3. Update `equivalentTo` in `TerminalElement.Base.fs`
 
-In [TerminalElement.Base.fs](src/Terminal.Gui.Elmish/TerminalElement.Base.fs) (line 323), change:
+In [TerminalElement.Base.fs](src/Terminal.Gui.Elminal/TerminalElement.Base.fs) (line 323), change:
 
 ```fsharp
 // Before:
@@ -71,7 +71,7 @@ Position props are excluded from equivalence checks — they are already handled
 
 ### 4. Remove TODO comments in `Reuse`
 
-In [TerminalElement.Base.fs](src/Terminal.Gui.Elmish/TerminalElement.Base.fs) (lines 294–297), remove the three TODO comments:
+In [TerminalElement.Base.fs](src/Terminal.Gui.Elminal/TerminalElement.Base.fs) (lines 294–297), remove the three TODO comments:
 
 ```fsharp
 // TODO: it seems that comparing x_delayedPos/y_delayedPos is working well
@@ -84,7 +84,7 @@ The `compare` call on line 298 passes `Props` objects, but `compare` internally 
 
 ### 5. Update `PositionService.ApplyPos` to use instance `tryFind`
 
-In [PositionService.fs](src/Terminal.Gui.Elmish/Services/PositionService.fs) (lines 148–151), change from `Props.tryFind` (module function, now non-pos only) to the instance method `viewTe.Props.tryFind` (which routes to the correct dict based on key type):
+In [PositionService.fs](src/Terminal.Gui.Elminal/Services/PositionService.fs) (lines 148–151), change from `Props.tryFind` (module function, now non-pos only) to the instance method `viewTe.Props.tryFind` (which routes to the correct dict based on key type):
 
 ```fsharp
 // Before:

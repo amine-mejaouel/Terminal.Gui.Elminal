@@ -1,6 +1,6 @@
 # Retained view reconciliation
 
-Terminal.Gui.Elmish retains compatible `Terminal.Gui.View` instances between Elmish renders. Property-only changes are patched in place, so focus, selection, scrolling, component state, and event subscriptions survive when a node keeps the same identity.
+Terminal.Gui.Elminal retains compatible `Terminal.Gui.View` instances between Elmish renders. Property-only changes are patched in place, so focus, selection, scrolling, component state, and event subscriptions survive when a node keeps the same identity.
 
 ## Keys
 

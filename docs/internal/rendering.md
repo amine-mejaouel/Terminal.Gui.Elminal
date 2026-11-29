@@ -1,6 +1,6 @@
 # Rendering mental model
 
-Terminal.Gui.Elmish does not render terminal cells itself. Its job is to turn the latest Elmish model into a description of the desired view tree, reconcile that description with the views already mounted, and mutate the retained `Terminal.Gui.View` objects. Terminal.Gui then performs layout and drawing during its application loop.
+Terminal.Gui.Elminal does not render terminal cells itself. Its job is to turn the latest Elmish model into a description of the desired view tree, reconcile that description with the views already mounted, and mutate the retained `Terminal.Gui.View` objects. Terminal.Gui then performs layout and drawing during its application loop.
 
 This distinction is the most useful starting point for reading the rendering code:
 
@@ -279,7 +279,7 @@ The public DSL is mostly generated, but reconciliation policy is handwritten:
 | `Macros.fs` and `ReconciledCollections.fs` | Build higher-level declarative operations and their retained native-resource adapters. |
 | `RenderContext.fs`, `Types.fs`, `TerminalElement.Base.fs`, `VirtualTree.fs`, `ElmishTerminal.fs` | Define the shared application context, per-loop coordination, identity, retained resources, event suppression, ownership, reconciliation, scheduling, and program/component integration. |
 
-Generated files are evidence of the render-context bridge, not editing points. Change the corresponding source under `src/Terminal.Gui.Elmish.Generator/generators/` or its metadata/registry, then rebuild to regenerate and format the outputs.
+Generated files are evidence of the render-context bridge, not editing points. Change the corresponding source under `src/Terminal.Gui.Elminal.Generator/generators/` or its metadata/registry, then rebuild to regenerate and format the outputs.
 
 ## How to reason about a rendering change
 

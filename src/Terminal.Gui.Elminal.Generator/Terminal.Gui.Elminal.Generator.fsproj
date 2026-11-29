@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <DefineConstants>DEBUG;TRACE;</DefineConstants>
+    <RootNamespace>Terminal.Gui.Elminal.Generator</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="paket.references" />
+    <Compile Include="Helpers.fs" />
+    <Compile Include="CodeGen.fs" />
+    <Compile Include="ViewMetadata.fs" />
+    <Compile Include="Registry.fs" />
+    <Compile Include="generators\PKey.gen.fs" />
+    <Compile Include="generators\Types.gen.fs" />
+    <Compile Include="generators\TerminalElement.Elements.gen.fs" />
+    <Compile Include="generators\SimpleViewSpec.gen.fs" />
+    <Compile Include="generators\Props.gen.fs" />
+    <Compile Include="generators\View.gen.fs" />
+    <Compile Include="generators\ViewType.gen.fs" />
+    <Compile Include="generators\PropsHandler.gen.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project>

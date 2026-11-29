@@ -2,7 +2,7 @@
 
 open Terminal.Gui.Configuration
 open Elmish
-open Terminal.Gui.Elmish
+open Terminal.Gui.Elminal
 
 type Model = unit
 
