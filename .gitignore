@@ -48,7 +48,28 @@ _ReSharper*/
 .vscode/
 
 # IDE - JetBrains Rider
-.idea/.idea.Terminal.Gui.Elminal/.idea
+# Share project/team settings; ignore only user-specific/high-churn IDE state.
+# `**` keeps these working regardless of the .idea/.idea.<Solution>/.idea folder name.
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+.idea/**/aws.xml
+# Data sources / database tooling (personal or sensitive)
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/sqlDataSources.local.xml
+.idea/**/dbnavigator.xml
+# Plugin state
+.idea/**/copilot.data.migration.ask2agent.xml
+.idea/**/aiAssistant/
+# Per-user project layout / settings-updater state
+.idea/**/indexLayout.xml
+.idea/**/projectSettingsUpdater.xml
 
 # Publish artifacts
 publish/
